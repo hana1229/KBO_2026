@@ -579,6 +579,57 @@ body{background:#f5f7fb}
 @media(max-width:760px){.rookie-records{grid-template-columns:1fr 1fr}.rookie-records span:nth-child(2){grid-column:2}.rookie-reading-grid{grid-template-columns:1fr}.rookie-score-row{grid-template-columns:103px minmax(0,1fr) 70px;gap:6px}.rookie-score-row strong{font-size:12px}.rookie-score-label{font-size:11px}.rookie-metric{min-height:156px}.rookie-team-intro,.rookie-score-panel,.rookie-reading{padding:13px}}
 @media(max-width:420px){.rookie-records strong{font-size:13px}.rookie-metric .metric-number{font-size:18px}.rookie-metric-question{font-size:10px}.rookie-vs-grid{grid-template-columns:1fr}}
 
+
+/* v27 · 손그림 카드 심판 프로토타입 (기존 사이트 데이터·선수·게임 저장 로직 유지) */
+.gm-main{background:#fffdf7;border-color:#e8dfcb}
+.gm-main .gm-game-ui{background:#fffdf7}
+.gm-main .game-arena{border:2px solid #4e655d;background:#f4f0dd;padding:8px;border-radius:20px;box-shadow:4px 5px 0 #d4e0cf}
+.gm-main .game-arena:has(.gm-situation-layer){min-height:345px}
+.gm-main .game-arena:has(.gm-situation-layer)>svg{filter:blur(3px) saturate(.7) brightness(.75)}
+.gm-main .game-arena:has(.gm-situation-layer)>svg animateMotion{display:none}
+.gm-situation-layer{position:absolute;inset:0;z-index:5;display:flex;justify-content:center;align-items:center;padding:10px;background:rgba(16,39,43,.52);animation:gm-pause-reveal .18s ease-out}
+@keyframes gm-pause-reveal{from{opacity:0}to{opacity:1}}
+.gm-evidence{width:min(100%,455px);max-height:100%;overflow:auto;background:#fffcf0;border:2px solid #3b5553;border-radius:14px;box-shadow:5px 6px 0 #1c3936;display:flex;flex-direction:column;gap:5px;padding:10px}
+.gm-evidence-header{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#344c4b;font-weight:800}
+.gm-evidence-badge{background:#e3eee3;border-radius:100px;border:1px solid #829c8d;padding:2px 9px;font-size:10px}
+.gm-evidence svg{width:100%;max-height:178px;min-height:120px;display:block;border-radius:7px;background:#f1f5e5}
+.gm-evidence-caption{font-size:11px;color:#4b625e;line-height:1.35;text-align:center;margin:0}
+.gm-main .gm-game-ui{padding:18px 24px 24px}
+.gm-decision-banner{background:#e6efe3;color:#1f4942;border:1px solid #90aa90;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.gm-decision-banner strong{font-size:21px;font-variant-numeric:tabular-nums;color:#9f4b38;white-space:nowrap}
+.gm-card-instruction{font-size:12px!important;color:#4c635b!important;margin:8px 0!important}
+.gm-card-layout{display:flex;flex-direction:column;gap:12px}
+.gm-card-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:10px 0 5px}
+.gm-judgment-card{position:relative;min-width:130px;flex:1 1 130px;max-width:188px;min-height:146px;background:#fffbef;border:2px solid #334d50;border-radius:13px;padding:13px 10px;color:#243f43;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:grab;user-select:none;touch-action:none;box-shadow:3px 5px 0 #8eaa9b;transform:rotate(var(--tilt,0deg));transition:transform .12s,box-shadow .12s,background .12s}
+.gm-judgment-card:nth-child(2n){--tilt:1.5deg}.gm-judgment-card:nth-child(2n + 1){--tilt:-1.4deg}
+.gm-judgment-card:hover,.gm-judgment-card.gm-selected{transform:translateY(-7px) rotate(0deg);box-shadow:5px 9px 0 #7caa9e;background:#f3f8e8}
+.gm-judgment-card:active{cursor:grabbing}.gm-judgment-card:disabled{cursor:default;opacity:.65;pointer-events:none}
+.gm-card-illustration{font-size:37px;line-height:1.1;filter:grayscale(.1)}
+.gm-card-name{font-size:15px;line-height:1.2;font-weight:900;letter-spacing:-.35px}
+.gm-card-english{font-size:10px;font-weight:700;letter-spacing:1.1px;color:#8a6752}
+.gm-judge-drop{min-height:74px;border:2px dashed #678779;border-radius:14px;background:#eef5e6;color:#325a4c;display:grid;place-items:center;text-align:center;padding:13px;cursor:pointer;font-weight:800;transition:background .12s,border-color .12s,transform .12s}
+.gm-judge-drop.gm-drag-over,.gm-judge-drop:hover{background:#d4ebd2;border-color:#25675a;transform:scale(1.01)}
+.gm-judge-drop:focus-visible{outline:3px solid #4e82b8;outline-offset:2px}
+.gm-card-feedback{padding:15px;border-radius:12px;border:2px solid #709c83;background:#e8f4e9;color:#1a563a;font-weight:800;font-size:13px;line-height:1.6}
+.gm-card-feedback.wrong{background:#fff0e3;border-color:#e0a98c;color:#793a2f}
+.gm-card-feedback small{display:block;color:#50665c;font-size:11px;font-weight:600;margin-top:5px}
+.gm-card-ghost{position:fixed!important;z-index:1000;pointer-events:none!important;margin:0!important;width:160px!important;max-width:160px!important;min-width:160px!important;flex:auto!important;transform:translate(-50%,-66%) rotate(-4deg) scale(1.04)!important;box-shadow:12px 16px 0 #3c6e635c!important;opacity:.94!important}
+.gm-card-note{font-size:11px;color:#728579;text-align:center;margin-top:4px}
+.gm-pause-highlight{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 10px;border:1px solid #a1bca9;border-radius:20px;background:#e7f1e4;color:#28534c}
+.gm-game-speed{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* 카드 덱은 판정 순간에만 화면 하단 고정. ABS 장면과 손패를 동시에 확인 */
+.gm-ballpark-wrap{scroll-margin-top:84px}
+.gm-main:has(.gm-decision-active) .gm-card-hand{position:fixed;left:50%;bottom:10px;z-index:90;transform:translateX(-50%);width:min(680px,calc(100vw - 22px));margin:0;padding:9px 11px;background:#fffae9;border:2px solid #47675d;border-radius:16px;box-shadow:0 5px 0 #385b52,0 0 0 9999px transparent;max-height:195px}
+.gm-main:has(.gm-decision-active) .gm-judgment-card{min-height:121px;max-width:190px}
+.gm-main:has(.gm-decision-active) .gm-judge-drop{position:fixed;left:50%;bottom:177px;z-index:89;transform:translateX(-50%);width:min(600px,calc(100vw - 40px));min-height:54px;box-shadow:0 5px 0 #b2cbb5}
+.gm-main:has(.gm-decision-active) .gm-judge-drop.gm-drag-over{transform:translateX(-50%) scale(1.015)}
+.gm-main:has(.gm-decision-active) .gm-card-note{padding:5px 9px 3px;background:#fffcf0;border-radius:7px;max-width:570px}
+@media(max-width:680px){.gm-main:has(.gm-decision-active) .gm-card-hand{gap:5px;padding:8px;max-height:152px}.gm-main:has(.gm-decision-active) .gm-judgment-card{min-width:85px;max-width:140px;min-height:112px}.gm-main:has(.gm-decision-active) .gm-judge-drop{bottom:158px;min-height:57px}}
+.gm-main.gm-freeze{animation:gm-panel-pause .22s ease-out}
+@keyframes gm-panel-pause{from{filter:saturate(.75)}to{filter:saturate(1)}}
+@media(max-width:680px){.gm-main .game-arena:has(.gm-situation-layer){min-height:320px}.gm-evidence{padding:8px}.gm-evidence svg{max-height:155px;min-height:120px}.gm-main .gm-game-ui{padding:15px}.gm-judgment-card{min-width:95px;flex:1 1 85px;min-height:126px;padding:11px 6px}.gm-card-name{font-size:13px}.gm-card-illustration{font-size:29px}.gm-card-hand{gap:8px}.gm-decision-banner strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gm-judgment-card,.gm-judge-drop,.gm-situation-layer{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -777,50 +828,77 @@ function hiddenArchiveHtml(){
 
 let gameLoopTimer=null;
 let decisionTimer=null;
+let gmResumeTimer=null;
+let gmSelectedCard=null;
+let gmPointerGesture=null;
 function stopGameTimers(){
- if(gameLoopTimer){clearInterval(gameLoopTimer);gameLoopTimer=null;}
- if(decisionTimer){clearInterval(decisionTimer);decisionTimer=null;}
+ if(gameLoopTimer!==null){clearInterval(gameLoopTimer);gameLoopTimer=null;}
+ if(decisionTimer!==null){clearInterval(decisionTimer);decisionTimer=null;}
+ if(gmResumeTimer!==null){clearTimeout(gmResumeTimer);gmResumeTimer=null;}
  if(umpGame)umpGame.auto=false;
 }
+function updateJudgementClock(){
+ const g=umpGame;if(!g)return;
+ document.querySelectorAll('[data-gm-clock]').forEach(el=>{el.textContent=g.countdown+'초';});
+ document.querySelectorAll('[data-gm-clock-bar]').forEach(el=>{el.style.width=`${Math.max(0,g.countdown*10)}%`;});
+}
 function startDecisionCountdown(){
- if(decisionTimer)clearInterval(decisionTimer);
+ if(decisionTimer!==null){clearInterval(decisionTimer);decisionTimer=null;}
  const g=umpGame;
- if(!g||!g.decision)return;
+ if(!g||!g.decision||g.feedback)return;
  g.countdown=10;
+ updateJudgementClock();
+ const arena=document.querySelector('.gm-ballpark-wrap');
+ if(arena)arena.scrollIntoView({behavior:'smooth',block:'start'});
+ const decision=g.decision;
  decisionTimer=setInterval(()=>{
-  if(!umpGame||!umpGame.decision){clearInterval(decisionTimer);decisionTimer=null;return;}
-  umpGame.countdown=Math.max(0,umpGame.countdown-1);
-  if(umpGame.countdown<=0){
-   const e=umpGame.decision;
-   umpGame.calls++;
-   umpGame.errors++;
-   umpGame.feedback={correct:false,timeout:true};
-   clearInterval(decisionTimer);decisionTimer=null;
-   resolveDecision(umpGame,e);
-   recordAudience(umpGame);
-   render();
-   return;
-  }
-  render();
+  if(umpGame!==g||g.decision!==decision||g.feedback||g.ended){clearInterval(decisionTimer);decisionTimer=null;return;}
+  g.countdown=Math.max(0,g.countdown-1);
+  updateJudgementClock();
+  if(g.countdown===0){submitGameCall(null,true);}
  },1000);
 }
 function startAutoFlow(speed=1){
- const g=umpGame;
- if(!g||g.ended)return;
+ const g=umpGame;if(!g||g.ended||g.mode!=='umpire')return;
  stopGameTimers();
- g.auto=true;
- g.speed=speed;
+ if(g.decision){g.auto=false;if(!g.feedback)startDecisionCountdown();render();return;}
+ g.auto=true;g.speed=speed;
+ render();
  gameLoopTimer=setInterval(()=>{
-  const cur=umpGame;
-  if(!cur||cur.ended){stopGameTimers();render();return;}
-  if(cur.decision){stopGameTimers();startDecisionCountdown();render();return;}
-  prepareGameTurn(cur,speed===2);
-  recordAudience(cur);
+  if(umpGame!==g||g.ended){stopGameTimers();render();return;}
+  if(g.decision){stopGameTimers();render();if(!g.feedback)startDecisionCountdown();return;}
+  prepareGameTurn(g,speed===2);
+  recordAudience(g);
   render();
-  if(cur.decision){stopGameTimers();startDecisionCountdown();render();}
- },speed===2?420:820);
+  if(g.ended){stopGameTimers();return;}
+  if(g.decision){stopGameTimers();startDecisionCountdown();}
+ },speed===2?300:620);
 }
-
+function submitGameCall(card,timeout=false){
+ const g=umpGame;
+ if(!g||!g.decision||g.feedback||g.ended||g.mode!=='umpire')return;
+ const e=g.decision;
+ if(!timeout&&!e.options.includes(card))return;
+ if(gmPointerGesture){gmPointerGesture.ghost.remove();gmPointerGesture=null;}
+ const speed=g.speed||1;
+ stopGameTimers();
+ const correct=!timeout&&card===e.answer;
+ g.calls++;if(!correct)g.errors++;
+ const chosen=timeout?e.answer:card;
+ resolveDecision(g,{...e,answer:chosen});
+ if(g.ended){render();return;}
+ // Preserve the shown review even if the call completed a half-inning.
+ g.decision=e;
+ g.feedback={correct,timeout,chosen,actual:e.answer};
+ recordAudience(g);
+ render();
+ gmResumeTimer=setTimeout(()=>{
+  gmResumeTimer=null;
+  if(umpGame!==g||g.ended||g.decision!==e||!g.feedback)return;
+  g.decision=null;g.feedback=null;gmSelectedCard=null;
+  startAutoFlow(speed);
+ },1850);
+}
 function freshMatch(hidden=false){
  return {mode:hidden?'hidden':'umpire',started:true,ended:false,inning:1,half:0,outs:0,balls:0,strikes:0,bases:[false,false,false],scores:[Array(11).fill(null),Array(11).fill(null)],errors:0,calls:0,decision:null,feedback:null,log:[],count:0,skip:0,phase:'intro',last:'경기 시작',pitchClock:18,fan:'',choice:'',discovery:null,countdown:10,auto:false,speed:1,strategies:[],saved:false};
 }
@@ -885,44 +963,69 @@ function autoPlayOne(g){
  if(kind==='out'&&g.bases[0]&&g.outs<2&&gr(.16))kind='doubleplay';
  applyBatterOutcome(g,kind);
 }
+function gmClamp(n,min,max){return Math.min(max,Math.max(min,n))}
+function gmNum(a,b){return a+Math.random()*(b-a)}
+function makePitchEvidence(){
+ // Illustration-only strike zone approximation. The 2026 KBO ABS uses two vertical measuring planes.
+ const category=GM(['middle','middle','border-in','border-in','border-out','border-out','wide','hbp']);
+ let mx=gmNum(-.68,.68),my=gmNum(-.67,.67),ex=my+gmNum(-.06,.06),hit=false;
+ if(category==='border-in'||category==='border-out'){
+  const a=category==='border-in'?gmNum(.91,1.04):gmNum(1.13,1.25),sign=gr(.5)?1:-1;
+  if(gr(.55)){mx=sign*a;my=gmNum(-.67,.67);ex=my+gmNum(-.06,.06)}
+  else{my=sign*a;ex=my+gmNum(-.045,.045);mx=gmNum(-.68,.68)}
+ }
+ if(category==='wide'){
+  if(gr(.5))mx=(gr(.5)?1:-1)*gmNum(1.43,1.78);
+  else{my=(gr(.5)?1:-1)*gmNum(1.42,1.76);ex=my+gmNum(-.05,.05)}
+ }
+ if(category==='hbp'){
+  hit=true;mx=1.77;my=gmNum(-.16,.35);ex=my;
+ }
+ // The ball's visible radius is normalized to 0.10 of the zone half-width/height.
+ // Here an overlapping ball counts as strike if it meets the midpoint horizontal/vertical
+ // and back-plane vertical criteria. This is a teaching simplification, not certified ABS.
+ const radius=.10;
+ const within=(v)=>Math.abs(v)<=1+radius;
+ const strike=!hit&&within(mx)&&within(my)&&within(ex);
+ return {mx,my,ex,hit,radius,category,strike};
+}
 function createDecision(g){
- const scenarios=['pitch','pitch','pitch','safe','foul','steal','clock','check','pickoff'];
- let type=GM(scenarios);
- if(!g.bases.some(Boolean) && ['steal','pickoff'].includes(type))type='pitch';
- const strike=gr(.52),pitch=GM(PITCH_CLASSES);
- const baseLabel=g.bases[0]?'2루':g.bases[1]?'3루':'홈';
- const options={
-  pitch:{title:`${pitch} 투구`,desc:strike?'공이 ABS 스트라이크존을 통과':'공이 ABS 스트라이크존 바깥을 통과',options:['스트라이크','볼'],answer:strike?'스트라이크':'볼',why:strike?'ABS존 통과: 스트라이크':'ABS존 바깥 통과: 볼',xy:strike?[48,53]:[83,27]},
-  safe:{title:'1루 접전',desc:'주자의 발과 공이 도착한 순간을 확인',options:['세이프','아웃'],answer:gr(.5)?'세이프':'아웃',why:'베이스 도착과 포구 시점을 비교',xy:[50,50]},
-  foul:{title:'파울 라인 부근 타구',desc:'타구가 선 안쪽인지 바깥쪽인지 확인',options:['페어','파울'],answer:gr(.5)?'페어':'파울',why:'파울 라인은 페어 지역에 포함',xy:[50,50]},
-  steal:{title:`${baseLabel} 도루`,desc:'주자의 베이스 터치와 수비수의 태그 시점을 확인',options:['세이프','아웃'],answer:gr(.5)?'세이프':'아웃',why:'베이스 도착과 태그 시점 비교',xy:[50,50]},
-  clock:{title:'피치클락 판정',desc:'투수가 제한 시간을 넘겨 투구를 시작',options:['볼 추가','스트라이크 추가'],answer:'볼 추가',why:'투수 피치클락 위반: 볼 부과',xy:[50,50]},
-  check:{title:'체크 스윙',desc:'타자의 배트가 스윙으로 인정되는지 확인',options:['스윙','노스윙'],answer:gr(.5)?'스윙':'노스윙',why:'타자의 실제 스윙 여부 판단',xy:[50,50]},
-  pickoff:{title:'견제 동작',desc:'투수가 정상적인 견제 동작을 했는지 확인',options:['보크','정상 견제'],answer:gr(.03)?'보크':'정상 견제',why:'보크일 경우 주자에게 진루권 부여',xy:[50,50]}
- };
- const e={...options[type],type};
- // Use answer-specific visible evidence: never randomize a correct answer without corresponding cue.
- if(type==='safe'||type==='steal')e.desc=e.answer==='세이프'?'주자가 공을 가진 수비수의 태그보다 먼저 베이스에 도달':'주자보다 수비수의 공과 태그가 먼저 도달';
- if(type==='foul')e.desc=e.answer==='페어'?'타구가 파울 라인 위에 닿음':'타구가 파울 라인 바깥에 닿음';
- if(type==='check')e.desc=e.answer==='스윙'?'배트가 타격 동작으로 앞으로 회전':'타자가 배트를 멈추고 스윙하지 않음';
- if(type==='pickoff')e.desc=e.answer==='보크'?'투수가 투구 동작을 시작한 뒤 중단':'투수가 규정에 맞게 주자에게 견제 송구';
- return e;
+ const type=GM(['pitch','pitch','pitch','pitch','pitch','safe','safe','foul','check']);
+ if(type==='pitch'){
+  const geom=makePitchEvidence();
+  const ans=geom.hit?'몸에 맞는 공':geom.strike?'스트라이크':'볼';
+  return {type,title:'ABS 투구 판정',desc:'중간면·끝면에서 공 위치 확인',options:(geom.hit||gr(.30))?['스트라이크','볼','몸에 맞는 공']:['스트라이크','볼'],answer:ans,xy:[50+geom.mx*22,50+geom.my*22],geom,
+   why:geom.hit?'배트 스윙 없이 공이 타자의 몸에 접촉':geom.strike?'중간면 좌우·상하 및 끝면 상하 판정 범위 통과':'중간면 또는 끝면의 판정 범위 벗어남'};
+ }
+ if(type==='safe'){
+  const isSafe=gr(.5),gap=gmNum(6,19),base=GM(['1루','2루','3루']);
+  return {type,title:base+' 주루 접전',desc:'주자 발과 수비수의 공이 베이스에 도달하는 장면',options:['세이프','아웃'],answer:isSafe?'세이프':'아웃',gap,isSafe,base,
+   why:isSafe?'주자의 발이 베이스에 먼저 도달':'수비수가 공을 잡은 채 주자를 먼저 태그'};
+ }
+ if(type==='foul'){
+  const isFair=gr(.5),edge=gmNum(5,19);
+  return {type,title:'파울라인 근처 타구',desc:'공이 떨어진 위치와 파울라인 확인',options:['페어','파울'],answer:isFair?'페어':'파울',isFair,edge,
+   why:isFair?'페어지역 또는 파울라인 위에 공이 닿음':'파울지역에 공이 닿음'};
+ }
+ const swing=gr(.5),angle=swing?gmNum(80,105):gmNum(22,40);
+ return {type:'check',title:'체크스윙',desc:'존 바깥 투구 · 배트가 앞으로 돌아간 각도 확인',options:['스윙','노스윙'],answer:swing?'스윙':'노스윙',angle,swing,
+  why:swing?'배트가 규정상 스윙으로 인정되는 위치까지 회전':'배트가 스윙 판정 기준에 이르기 전 멈춤'};
 }
 function resolveDecision(g,e){
  if(e.type==='pitch'){
   if(e.answer==='스트라이크'){g.strikes++;if(g.strikes>=3)applyBatterOutcome(g,'strikeout')}
+  else if(e.answer==='볼'){g.balls++;if(g.balls>=4)applyBatterOutcome(g,'walk')}
+  else if(e.answer==='몸에 맞는 공'){g.balls=0;g.strikes=0;runnersAdvance(g,'walk');eventLog(g,'몸에 맞는 공 · 출루')}
+ }else if(e.type==='check'){
+  if(e.answer==='스윙'){g.strikes++;if(g.strikes>=3)applyBatterOutcome(g,'strikeout')}
   else{g.balls++;if(g.balls>=4)applyBatterOutcome(g,'walk')}
- }else if(e.type==='clock'){g.balls++;if(g.balls>=4)applyBatterOutcome(g,'walk')}
- else if(e.type==='check'&&e.answer==='스윙'){g.strikes++;if(g.strikes>=3)applyBatterOutcome(g,'strikeout')}
- else if(e.type==='safe'||e.type==='steal'){
-  if(e.type==='steal'){
-   const i=g.bases.findIndex(Boolean);
-   if(i>=0){g.bases[i]=false;if(e.answer==='아웃')g.outs++;else if(i===2)runs(g,1);else g.bases[i+1]=true;}
-  }else if(e.answer==='아웃')g.outs++;else runnersAdvance(g,'single');
-  if(g.outs>=3)endHalf(g);
- }else if(e.type==='pickoff'&&e.answer==='보크'){
-  if(g.bases[2])runs(g,1);
-  g.bases=[false,g.bases[0],g.bases[1]];
+ }else if(e.type==='safe'){
+  g.balls=0;g.strikes=0;
+  if(e.answer==='아웃'){g.outs++;if(g.outs>=3)endHalf(g)}
+  else runnersAdvance(g,'single');
+ }else if(e.type==='foul'){
+  if(e.answer==='파울')g.strikes=Math.min(2,g.strikes+1);
+  else applyBatterOutcome(g,GM(['single','double','out']));
  }
  eventLog(g,e.title+' · '+e.answer);
 }
@@ -933,7 +1036,7 @@ function prepareGameTurn(g,fast=false){
  let plays=fast?2:1;
  while(plays-->0&&!g.ended&&!g.decision){
   autoPlayOne(g);
-  if(!g.ended&&g.phase==='play'&&g.outs<3&&gr(fast?.74:.58)){
+  if(!g.ended&&g.phase==='play'&&g.outs<3&&(g.calls===0 || gr(fast?.34:.29))){
    g.decision=createDecision(g);
    g.pitchClock=g.bases.some(Boolean)?23:18;
    g.countdown=10;
@@ -956,15 +1059,98 @@ function graphicBallpark(g){
  const by=e&&e.type==='pitch'?(138+e.xy[1]*.95):174;
  const pitchPath=e&&e.type==='pitch'?`M271 98 Q264 118 ${bx} ${by}`:`M271 98 Q266 133 271 174`;
  const label=e?e.title:'경기 진행 중';
- return `<div class="gm-ballpark-wrap"><div class="gm-side-bubbles"><div class="gm-side-stack"><span class="crowd-bubble-side">${safe(g.fan||'삑삑이즈 화이팅!!')}</span><span class="crowd-bubble-side alt">${safe(CROWD_CHANTS[(g.calls+3)%CROWD_CHANTS.length])}</span></div><div class="gm-side-stack right"><span class="crowd-bubble-side">${safe(CROWD_CHANTS[(g.inning+7)%CROWD_CHANTS.length])}</span><span class="crowd-bubble-side alt">${safe(CROWD_CHANTS[(g.outs+11)%CROWD_CHANTS.length])}</span></div></div><div class="game-arena" role="img" aria-label="레트로 스타일 심판 게임 화면. ${e?e.desc:'경기 진행 상황'}"><svg viewBox="0 0 640 360" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyDex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0e0"/><stop offset="1" stop-color="#9fd0f1"/></linearGradient><linearGradient id="grassDex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36965a"/><stop offset="1" stop-color="#2a7b4b"/></linearGradient></defs><rect width="640" height="360" fill="url(#skyDex)"/><rect y="68" width="640" height="76" fill="#2b3e5c"/><g opacity=".85">${Array.from({length:34},(_,i)=>`<circle cx="${18+i*18}" cy="88" r="4" fill="${i%3===0?'#ffcd54':i%3===1?'#eb6c74':'#f4f4f4'}"/>`).join('')}${Array.from({length:34},(_,i)=>`<circle cx="${18+i*18}" cy="110" r="4" fill="${i%3===0?'#f4f4f4':i%3===1?'#6dd5f7':'#f39c12'}"/>`).join('')}</g><rect x="225" y="12" width="190" height="48" rx="8" fill="#25354e" stroke="#d7e3ef"/><text x="320" y="31" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">심판 게임</text><text x="320" y="49" text-anchor="middle" fill="#ffe79c" font-size="13" font-weight="800">${safe(label)}</text><rect y="144" width="640" height="216" fill="url(#grassDex)"/><path d="M320 344L96 210 320 118 544 210Z" fill="#c87f45" stroke="#f8f2e6" stroke-width="3"/><path d="M320 336L194 230 320 166 446 230Z" fill="#2f854f"/><path d="M320 336L320 166M320 336L194 230M320 336L446 230" stroke="#fff" stroke-width="2" opacity=".9"/><g fill="#fff">${[[320,336],[446,230],[320,166],[194,230]].map(([x,y])=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" transform="rotate(45 ${x} ${y})"/>`).join('')}</g><ellipse cx="320" cy="125" rx="34" ry="11" fill="#ab6a3f"/><ellipse cx="320" cy="132" rx="28" ry="8" fill="#855436" opacity=".35"/><g transform="translate(296 94)"><circle cx="24" cy="10" r="11" fill="#ffd7bd"/><rect x="13" y="19" width="22" height="26" rx="6" fill="#f8fbff"/><path d="M13 28 L0 44 M35 28 L48 44" stroke="#f8fbff" stroke-width="8" stroke-linecap="round"/><path d="M22 46 L12 69 M26 46 L36 69" stroke="#f8fbff" stroke-width="8" stroke-linecap="round"/><path d="M15 19 L33 19" stroke="#2e6ec4" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(248 228)"><circle cx="28" cy="18" r="13" fill="#ffd7bd"/><path d="M12 18 C18 8 39 8 45 18" fill="#183858"/><path d="M24 28 L24 70" stroke="#ffe44d" stroke-width="11" stroke-linecap="round"/><path d="M24 40 L6 56" stroke="#ffe44d" stroke-width="8" stroke-linecap="round"/><path d="M24 42 L42 58" stroke="#ffe44d" stroke-width="8" stroke-linecap="round"/><path d="M24 70 L9 98" stroke="#ffe44d" stroke-width="9" stroke-linecap="round"/><path d="M24 70 L40 98" stroke="#ffe44d" stroke-width="9" stroke-linecap="round"/><path d="M44 36 L74 15" stroke="#30231d" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(294 258)"><circle cx="26" cy="14" r="12" fill="#6eb4f1" stroke="#274a73" stroke-width="2"/><path d="M12 31 L40 31 L45 72 L7 72Z" fill="#ecf4fb" stroke="#274a73" stroke-width="2"/><path d="M15 41 L37 41" stroke="#274a73" stroke-width="3"/></g><rect x="260" y="185" width="120" height="110" rx="10" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2"/><rect x="285" y="204" width="70" height="72" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><path d="${pitchPath}" fill="none" stroke="#fefefe" stroke-width="4" stroke-dasharray="6 8" opacity=".85"/><circle cx="271" cy="98" r="6" fill="#fff" stroke="#d24b5d" stroke-width="2"><animateMotion dur="1.2s" repeatCount="indefinite" path="${pitchPath}"/></circle>${e&&e.type==='pitch'?`<circle cx="${bx}" cy="${by}" r="8" fill="#fff" stroke="#d24b5d" stroke-width="2"/>`:''}<g transform="translate(18 240)"><rect width="78" height="84" rx="12" fill="#13243b" opacity=".88"/><text x="39" y="24" text-anchor="middle" fill="#ffe38c" font-size="16" font-weight="800">BSO</text><circle cx="20" cy="53" r="7" fill="${g.balls>0?'#7fd7ff':'#35516f'}"/><circle cx="39" cy="53" r="7" fill="${g.balls>1?'#7fd7ff':'#35516f'}"/><circle cx="58" cy="53" r="7" fill="${g.balls>2?'#7fd7ff':'#35516f'}"/><circle cx="30" cy="73" r="7" fill="${g.strikes>0?'#f6cf5d':'#5f5360'}"/><circle cx="48" cy="73" r="7" fill="${g.strikes>1?'#f6cf5d':'#5f5360'}"/><circle cx="30" cy="93" r="7" fill="${g.outs>0?'#ef636d':'#6b4550'}"/><circle cx="48" cy="93" r="7" fill="${g.outs>1?'#ef636d':'#6b4550'}"/></g><g transform="translate(540 230)"><rect width="78" height="92" rx="12" fill="#13243b" opacity=".9"/><text x="39" y="22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">INN</text><text x="39" y="42" text-anchor="middle" fill="#ffd96e" font-size="18" font-weight="900">${g.inning}</text><text x="18" y="64" fill="#fff" font-size="14" font-weight="800">${GAME_TEAMS[0].badge}</text><text x="34" y="64" fill="#fff" font-size="14" font-weight="800">${getTotal(g,0)}</text><text x="18" y="84" fill="#fff" font-size="14" font-weight="800">${GAME_TEAMS[1].badge}</text><text x="34" y="84" fill="#fff" font-size="14" font-weight="800">${getTotal(g,1)}</text></g></svg></div></div>`;
+ return `<div class="gm-ballpark-wrap"><div class="gm-side-bubbles"><div class="gm-side-stack"><span class="crowd-bubble-side">${safe(g.fan||'삑삑이즈 화이팅!!')}</span><span class="crowd-bubble-side alt">${safe(CROWD_CHANTS[(g.calls+3)%CROWD_CHANTS.length])}</span></div><div class="gm-side-stack right"><span class="crowd-bubble-side">${safe(CROWD_CHANTS[(g.inning+7)%CROWD_CHANTS.length])}</span><span class="crowd-bubble-side alt">${safe(CROWD_CHANTS[(g.outs+11)%CROWD_CHANTS.length])}</span></div></div><div class="game-arena" role="img" aria-label="레트로 스타일 심판 게임 화면. ${e?e.desc:'경기 진행 상황'}"><svg viewBox="0 0 640 360" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyDex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0e0"/><stop offset="1" stop-color="#9fd0f1"/></linearGradient><linearGradient id="grassDex" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36965a"/><stop offset="1" stop-color="#2a7b4b"/></linearGradient></defs><rect width="640" height="360" fill="url(#skyDex)"/><rect y="68" width="640" height="76" fill="#2b3e5c"/><g opacity=".85">${Array.from({length:34},(_,i)=>`<circle cx="${18+i*18}" cy="88" r="4" fill="${i%3===0?'#ffcd54':i%3===1?'#eb6c74':'#f4f4f4'}"/>`).join('')}${Array.from({length:34},(_,i)=>`<circle cx="${18+i*18}" cy="110" r="4" fill="${i%3===0?'#f4f4f4':i%3===1?'#6dd5f7':'#f39c12'}"/>`).join('')}</g><rect x="225" y="12" width="190" height="48" rx="8" fill="#25354e" stroke="#d7e3ef"/><text x="320" y="31" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">심판 게임</text><text x="320" y="49" text-anchor="middle" fill="#ffe79c" font-size="13" font-weight="800">${safe(label)}</text><rect y="144" width="640" height="216" fill="url(#grassDex)"/><path d="M320 344L96 210 320 118 544 210Z" fill="#c87f45" stroke="#f8f2e6" stroke-width="3"/><path d="M320 336L194 230 320 166 446 230Z" fill="#2f854f"/><path d="M320 336L320 166M320 336L194 230M320 336L446 230" stroke="#fff" stroke-width="2" opacity=".9"/><g fill="#fff">${[[320,336],[446,230],[320,166],[194,230]].map(([x,y])=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" transform="rotate(45 ${x} ${y})"/>`).join('')}</g><ellipse cx="320" cy="125" rx="34" ry="11" fill="#ab6a3f"/><ellipse cx="320" cy="132" rx="28" ry="8" fill="#855436" opacity=".35"/><g transform="translate(296 94)"><circle cx="24" cy="10" r="11" fill="#ffd7bd"/><rect x="13" y="19" width="22" height="26" rx="6" fill="#f8fbff"/><path d="M13 28 L0 44 M35 28 L48 44" stroke="#f8fbff" stroke-width="8" stroke-linecap="round"/><path d="M22 46 L12 69 M26 46 L36 69" stroke="#f8fbff" stroke-width="8" stroke-linecap="round"/><path d="M15 19 L33 19" stroke="#2e6ec4" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(248 228)"><circle cx="28" cy="18" r="13" fill="#ffd7bd"/><path d="M12 18 C18 8 39 8 45 18" fill="#183858"/><path d="M24 28 L24 70" stroke="#ffe44d" stroke-width="11" stroke-linecap="round"/><path d="M24 40 L6 56" stroke="#ffe44d" stroke-width="8" stroke-linecap="round"/><path d="M24 42 L42 58" stroke="#ffe44d" stroke-width="8" stroke-linecap="round"/><path d="M24 70 L9 98" stroke="#ffe44d" stroke-width="9" stroke-linecap="round"/><path d="M24 70 L40 98" stroke="#ffe44d" stroke-width="9" stroke-linecap="round"/><path d="M44 36 L74 15" stroke="#30231d" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(294 258)"><circle cx="26" cy="14" r="12" fill="#6eb4f1" stroke="#274a73" stroke-width="2"/><path d="M12 31 L40 31 L45 72 L7 72Z" fill="#ecf4fb" stroke="#274a73" stroke-width="2"/><path d="M15 41 L37 41" stroke="#274a73" stroke-width="3"/></g><rect x="260" y="185" width="120" height="110" rx="10" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2"/><rect x="285" y="204" width="70" height="72" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><path d="${pitchPath}" fill="none" stroke="#fefefe" stroke-width="4" stroke-dasharray="6 8" opacity=".85"/><circle cx="271" cy="98" r="6" fill="#fff" stroke="#d24b5d" stroke-width="2"></circle>${e&&e.type==='pitch'?`<circle cx="${bx}" cy="${by}" r="8" fill="#fff" stroke="#d24b5d" stroke-width="2"/>`:''}<g transform="translate(18 240)"><rect width="78" height="84" rx="12" fill="#13243b" opacity=".88"/><text x="39" y="24" text-anchor="middle" fill="#ffe38c" font-size="16" font-weight="800">BSO</text><circle cx="20" cy="53" r="7" fill="${g.balls>0?'#7fd7ff':'#35516f'}"/><circle cx="39" cy="53" r="7" fill="${g.balls>1?'#7fd7ff':'#35516f'}"/><circle cx="58" cy="53" r="7" fill="${g.balls>2?'#7fd7ff':'#35516f'}"/><circle cx="30" cy="73" r="7" fill="${g.strikes>0?'#f6cf5d':'#5f5360'}"/><circle cx="48" cy="73" r="7" fill="${g.strikes>1?'#f6cf5d':'#5f5360'}"/><circle cx="30" cy="93" r="7" fill="${g.outs>0?'#ef636d':'#6b4550'}"/><circle cx="48" cy="93" r="7" fill="${g.outs>1?'#ef636d':'#6b4550'}"/></g><g transform="translate(540 230)"><rect width="78" height="92" rx="12" fill="#13243b" opacity=".9"/><text x="39" y="22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">INN</text><text x="39" y="42" text-anchor="middle" fill="#ffd96e" font-size="18" font-weight="900">${g.inning}</text><text x="18" y="64" fill="#fff" font-size="14" font-weight="800">${GAME_TEAMS[0].badge}</text><text x="34" y="64" fill="#fff" font-size="14" font-weight="800">${getTotal(g,0)}</text><text x="18" y="84" fill="#fff" font-size="14" font-weight="800">${GAME_TEAMS[1].badge}</text><text x="34" y="84" fill="#fff" font-size="14" font-weight="800">${getTotal(g,1)}</text></g></svg>${renderSituationScene(e,g.feedback)}</div></div>`;
 }
+function gameCardIcon(name){return ({'스트라이크':'🎯','볼':'⚾','몸에 맞는 공':'💥','세이프':'🏃','아웃':'✖','페어':'↗','파울':'↖','스윙':'🏏','노스윙':'✋'})[name]||'⚾'}
+function gameCardEnglish(name){return ({'스트라이크':'STRIKE','볼':'BALL','몸에 맞는 공':'HIT BY PITCH','세이프':'SAFE','아웃':'OUT','페어':'FAIR','파울':'FOUL','스윙':'SWING','노스윙':'NO SWING'})[name]||name}
+function gameCardPanel(g){
+ const e=g.decision,done=!!g.feedback;
+ if(!e)return '';
+ return `<div class="gm-card-layout gm-decision-active"><div class="gm-decision-banner"><span>⚖ 판정 요청 · 경기는 일시정지</span><strong data-gm-clock>${g.countdown}초</strong></div><div style="height:5px;background:#e7e9dc;border-radius:9px;overflow:hidden"><div data-gm-clock-bar style="height:100%;width:${g.countdown*10}%;background:#c46f49;transition:width .12s"></div></div><p class="gm-card-instruction">${safe(e.desc)} · 정답을 예상해 카드를 판정석으로 드래그</p>${done?`<div class="gm-card-feedback ${g.feedback.correct?'':'wrong'}">${g.feedback.timeout?'시간 초과 · ':g.feedback.correct?'정확한 판정! · ':'오심! · '}정답 ${safe(e.answer)}${!g.feedback.timeout?` · 제출 ${safe(g.feedback.chosen)}`:''}<small>${safe(e.why)}</small><small>판정 반영 완료 · 경기 자동 재개</small></div>`:`<button type="button" class="gm-judge-drop" id="gmCardDrop" aria-label="판정 카드를 놓는 영역">⚖ 판정석<br><span style="font-size:11px;font-weight:600">카드를 이곳으로 끌어오기 또는 카드 선택 후 클릭</span></button><div class="gm-card-hand" aria-label="심판 판정 카드">${e.options.map(v=>`<button type="button" class="gm-judgment-card" data-gm-card="${safe(v)}" aria-label="${safe(v)} 판정 카드" style="--tilt:${gmNum(-1.3,1.3).toFixed(2)}deg"><span class="gm-card-english">${gameCardEnglish(v)}</span><span class="gm-card-illustration" aria-hidden="true">${gameCardIcon(v)}</span><span class="gm-card-name">${safe(v)}</span></button>`).join('')}</div><div class="gm-card-note">드래그가 어렵다면 카드 클릭 → 판정석 클릭 · 키보드 조작 가능</div>`}</div>`;
+}
+function renderSituationScene(e,feedback){
+ if(!e)return '';
+ let scene='',caption='';
+ if(e.type==='pitch'){
+  const m=e.geom, x=105+m.mx*53, y=88+m.my*56, endY=88+m.ex*56;
+  // Two plane mock for midpoint/back-plane vertical criteria.
+  const marker=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#fffaf2" stroke="#b54e45" stroke-width="2.3"/><path d="M${(x-3).toFixed(1)} ${(y-4).toFixed(1)}Q${(x+2).toFixed(1)} ${y.toFixed(1)} ${(x-3).toFixed(1)} ${(y+4).toFixed(1)}M${(x+3).toFixed(1)} ${(y-4).toFixed(1)}Q${(x-2).toFixed(1)} ${y.toFixed(1)} ${(x+3).toFixed(1)} ${(y+4).toFixed(1)}" fill="none" stroke="#be6c61" stroke-width="1"/>`;
+  const midX=gmClamp(x,8,198), midY=gmClamp(y,10,164),endX=318;
+  scene=`<svg viewBox="0 0 420 180" aria-label="ABS 중앙면과 끝면 투구 위치 시연"><rect x="45" y="34" width="120" height="110" fill="#dcead7" fill-opacity=".65" stroke="#325d56" stroke-width="2.5" stroke-dasharray="6 3"/><rect x="258" y="34" width="120" height="110" fill="#dcead7" fill-opacity=".65" stroke="#325d56" stroke-width="2.5" stroke-dasharray="6 3"/><text x="105" y="17" font-size="12" font-weight="800" text-anchor="middle" fill="#27514a">중간면 · 좌우/상하</text><text x="318" y="17" font-size="12" font-weight="800" text-anchor="middle" fill="#27514a">끝면 · 상하</text><path d="M105 34V144M45 89H165M258 89H378" stroke="#729c86" opacity=".4" stroke-dasharray="3 4"/>${marker(x,y)}${marker(endX,endY)}${m.hit?`<g><ellipse cx="209" cy="99" rx="12" ry="27" fill="#c98d76" fill-opacity=".85"/><text x="209" y="146" font-size="10" fill="#4d4d42" text-anchor="middle">타자 접촉</text></g>`:''}<text x="105" y="167" font-size="10" fill="#4c665b" text-anchor="middle">공의 위치 확인</text><text x="318" y="167" font-size="10" fill="#4c665b" text-anchor="middle">통과 위치 확인</text></svg>`;
+  caption='경계선에 살짝 걸친 공도 등장 · 실제 KBO ABS 판정과는 다른 단순화 시연';
+ }else if(e.type==='safe'){
+  const footX=e.isSafe?213+e.gap:213-e.gap,gloveX=e.isSafe?213-e.gap:213+e.gap;
+  scene=`<svg viewBox="0 0 420 180" aria-label="주자와 수비수의 베이스 접촉 순간"><rect x="8" y="8" width="404" height="164" rx="10" fill="#e9efe3"/><path d="M28 142H393" stroke="#9b7552" stroke-width="6" stroke-linecap="round"/><path d="M213 59 L244 86 L213 113 L182 86 Z" fill="#fffdf8" stroke="#3d6653" stroke-width="3"/><path d="M213 20V155" stroke="#a8a9a0" stroke-dasharray="6 5"/><circle cx="${footX}" cy="90" r="13" fill="#e8a65b" stroke="#735342" stroke-width="2"/><circle cx="${gloveX}" cy="79" r="12" fill="#577da5" stroke="#254e70" stroke-width="2"/><text x="${footX}" y="124" font-size="10" fill="#7b4f2b" font-weight="800" text-anchor="middle">주자 발</text><text x="${gloveX}" y="49" font-size="10" fill="#255173" font-weight="800" text-anchor="middle">공·태그</text><text x="213" y="165" font-size="11" font-weight="800" fill="#416357" text-anchor="middle">${e.base} 도착 장면</text></svg>`;
+  caption='동시에 닿는 것처럼 보이는 장면 · 어느 쪽이 먼저인가?';
+ }else if(e.type==='foul'){
+  const bx=128+(e.isFair?e.edge:-e.edge);
+  scene=`<svg viewBox="0 0 420 180" aria-label="파울라인과 타구 낙하지점"><rect x="4" y="4" width="412" height="172" rx="8" fill="#dbe8cf"/><path d="M212 170L50 15M212 170L375 15" stroke="#fff5db" stroke-width="6"/><path d="M212 170L50 15L375 15Z" fill="#bad9ad" fill-opacity=".85"/><path d="M212 170L50 15M212 170L375 15" stroke="#345c4e" stroke-width="2"/><circle cx="${bx}" cy="89" r="11" fill="#fff8ef" stroke="#bb5645" stroke-width="2"/><text x="212" y="161" font-size="11" text-anchor="middle" font-weight="800" fill="#385b4a">홈</text></svg>`;
+  caption='파울라인은 페어 지역에 포함 · 낙하지점과 선의 관계 확인';
+ }else{
+  const a=e.angle*Math.PI/180,x=170+83*Math.sin(a),y=145-83*Math.cos(a);
+  scene=`<svg viewBox="0 0 420 180" aria-label="체크스윙 배트 각도"><rect x="6" y="6" width="408" height="168" rx="9" fill="#e5ebdc"/><circle cx="170" cy="145" r="14" fill="#f3c596" stroke="#9b7760" stroke-width="2"/><path d="M170 145 L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#866043" stroke-width="10" stroke-linecap="round"/><path d="M170 145 L170 34" stroke="#618677" stroke-width="2" stroke-dasharray="7 5"/><path d="M170 145 A83 83 0 0 1 253 145" fill="none" stroke="#b1a68f" stroke-dasharray="4 6" stroke-width="2"/><text x="275" y="70" font-size="12" fill="#3a5852" font-weight="800">배트 움직임</text><text x="275" y="88" font-size="10" fill="#4b655d">멈춘 위치 확인</text></svg>`;
+  caption='게임용 체크스윙 각도 시연 · 실제 판독은 배트의 3차원 움직임 기준';
+ }
+ return `<div class="gm-situation-layer"><div class="gm-evidence"><div class="gm-evidence-header"><span>📽 판정 화면 · ${safe(e.title)}</span><span class="gm-evidence-badge">${feedback?'판정 확인':'PAUSED'}</span></div>${scene}<p class="gm-evidence-caption">${caption}</p></div></div>`;
+}
+function wireJudgementCards(){
+ const drop=document.getElementById('gmCardDrop');
+ if(!drop)return;
+ gmSelectedCard=null;
+ const cards=[...document.querySelectorAll('[data-gm-card]')];
+ const highlight=(value)=>cards.forEach(b=>b.classList.toggle('gm-selected',b.dataset.gmCard===value));
+ cards.forEach(b=>{
+  b.addEventListener('click',()=>{if(gmPointerGesture?.didDrag)return;gmSelectedCard=b.dataset.gmCard;highlight(gmSelectedCard);});
+  b.addEventListener('pointerdown',ev=>{
+   if(ev.button!==0)return;
+   // Use pointer events for mouse/touch without native HTML5 DnD; keyboard has click fallback.
+   const card=b.dataset.gmCard;
+   const ghost=b.cloneNode(true);ghost.classList.add('gm-card-ghost');ghost.removeAttribute('id');
+   document.body.appendChild(ghost);
+   gmPointerGesture={id:ev.pointerId,card,ghost,x:ev.clientX,y:ev.clientY,didDrag:false};
+   ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+   b.style.opacity='.35';
+   ev.preventDefault();
+  });
+ });
+ const move=ev=>{
+  const drag=gmPointerGesture;if(!drag||ev.pointerId!==drag.id)return;
+  if(Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>5)drag.didDrag=true;
+  drag.ghost.style.left=ev.clientX+'px';drag.ghost.style.top=ev.clientY+'px';
+  const rect=drop.getBoundingClientRect();
+  drop.classList.toggle('gm-drag-over',ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom);
+ };
+ const end=ev=>{
+  const drag=gmPointerGesture;if(!drag||ev.pointerId!==drag.id)return;
+  gmPointerGesture=null;
+  drag.ghost.remove();
+  cards.forEach(b=>b.style.opacity='');drop.classList.remove('gm-drag-over');
+  const rect=drop.getBoundingClientRect();
+  const hit=ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom;
+  window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',cancel);
+  if(hit){gmSelectedCard=null;submitGameCall(drag.card);return;}
+  gmSelectedCard=drag.card;highlight(gmSelectedCard);
+ };
+ const cancel=()=>{
+  if(gmPointerGesture){gmPointerGesture.ghost.remove();gmPointerGesture=null;}
+  cards.forEach(b=>b.style.opacity='');drop.classList.remove('gm-drag-over');
+  window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',cancel);
+ };
+ cards.forEach(b=>b.addEventListener('pointerdown',ev=>{
+  if(ev.button!==0)return;
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',cancel);
+ }));
+ drop.addEventListener('click',()=>{if(gmSelectedCard)submitGameCall(gmSelectedCard);});
+ drop.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&gmSelectedCard){ev.preventDefault();submitGameCall(gmSelectedCard)}});
+}
+
 function umpirePage(){
  const g=umpGame;
- if(!g)return `<section class="learn-game surface gm-landing"><div class="gm-title">⚖️ 오늘은 내가 심판!</div><p>9이닝 경기 · 중요 판정 중심 진행 · 오심 5회 이하 종료 시 ?? 해금</p><div class="gm-matchup"><span>🐥 서울 삑삑이즈</span><b>VS</b><span>🐦 과학 오목눈이즈</span></div><button id="gameStart" class="btn primary">GAME START</button>${hiddenUnlocked?'<button class="btn" id="hiddenTeamStart">?? 해금 · 직접 플레이</button>':''}${hiddenUnlocked?hiddenArchiveHtml():''}</section>`;
+ if(!g)return `<section class="learn-game surface gm-landing"><div class="gm-title">⚖️ 오늘은 내가 심판!</div><p>9이닝 자동 경기 · 판정 상황에서 카드 드래그 · 10초 제한</p><p class="muted small">스트라이크·볼·세이프·아웃 + 특수 판정 체험</p><div class="gm-matchup"><span>🐥 서울 삑삑이즈</span><b>VS</b><span>🐦 과학 오목눈이즈</span></div><button id="gameStart" class="btn primary">GAME START</button>${hiddenUnlocked?'<button class="btn" id="hiddenTeamStart">?? 해금 · 직접 플레이</button>':''}${hiddenUnlocked?hiddenArchiveHtml():''}</section>`;
  if(g.mode==='hidden')return hiddenModePage();
  const score=gameScoreboard(g);
- if(g.ended)return `${score}<div class="learn-game surface learn-finish"><h2>경기 종료</h2><p>${GAME_TEAMS[0].name} ${getTotal(g,0)} : ${getTotal(g,1)} ${GAME_TEAMS[1].name}</p><p>오심 ${g.errors}회 · ${g.errors<=5?'?? 해금 조건 달성!':'해금 조건 미달 · 재도전 가능'}</p><div class="gm-options">${g.errors<=5?'<button class="btn primary" id="hiddenTeamStart">?? 해금 · 직접 플레이</button>':''}<button class="btn" id="gameStart">다시 경기하기</button></div></div>`;
- return `${score}<section class="learn-game surface gm-main"><div class="gm-crowd-main"><span class="gm-bubble">📣 ${safe(g.fan||'오늘도 화이팅!!')}</span><div class="inline-controls"><button class="btn sm" id="shoutToggle">직접 외치기</button><button type="button" class="btn sm gm-cold-exit" id="gameColdExit">콜드게임(나가기)</button>${g.auto?'<span class="gm-auto-state"><i class="gm-auto-dot"></i> 자동 진행 중</span>':''}</div></div>${gameShoutOpen?`<div class="gm-shout-picker"><select id="shoutList" aria-label="외칠 응원 문구">${CROWD_CHANTS.map((v,i)=>`<option value="${i}">${safe(v)}</option>`).join('')}</select><button class="btn primary sm" id="shoutSend">외치기</button></div>`:''}${graphicBallpark(g)}<div class="gm-status"><div class="surface-mini"><b>이닝</b><strong>${g.inning}회 ${g.half?'말':'초'}</strong></div><div class="surface-mini"><b>현재 카운트</b><strong>${g.balls}-${g.strikes}-${g.outs}</strong></div><div class="surface-mini"><b>피치클락</b><strong>${g.bases.some(Boolean)?23:18}초</strong></div><div class="surface-mini countdown"><b>판정 제한시간</b><strong>${g.decision?g.countdown:10}초</strong></div></div><div class="gm-game-ui"><span class="learn-kicker">${g.phase==='intro'?`${g.inning}회 ${g.half?'말':'초'} · 공수교대`:g.decision?'판정 요청':'경기 자동 진행'}</span><h2>${g.decision?g.decision.title:g.phase==='intro'?`${g.inning}회 ${g.half?'말 ▼':'초 ▲'}`:g.last}</h2><p>${g.decision?g.decision.desc:'판정 이벤트 발생 시 자동 일시정지'}</p>${g.decision?`<div class="gm-options">${g.decision.options.map(v=>`<button class="btn ${g.feedback?'':'primary'}" data-gm-call="${safe(v)}" ${g.feedback?'disabled':''}>${safe(v)}</button>`).join('')}</div>${g.feedback?`<div class="gm-feedback">${g.feedback.timeout?'시간 초과! ':''}${g.feedback.correct?'정확한 판정':'정답: '+g.decision.answer} · ${safe(g.decision.why)}</div><button class="btn primary" id="gameContinue">경기 계속</button>`:''}`:`<div class="gm-options"><button class="btn primary" id="gameContinue">${g.phase==='intro'?'경기 시작':'계속 진행'}</button><button class="btn" id="gameFastForward">2배속 빨리감기</button></div>`}<p class="gm-tiny">중요 판정은 자동 일시정지 · 판정 시간 10초</p></div><details class="gm-log"><summary>최근 경기 기록</summary>${g.log.map(v=>`<div>${safe(v)}</div>`).join('')}</details></section>`;
+ if(g.ended)return `${score}<div class="learn-game surface learn-finish"><h2>경기 종료</h2><p>${GAME_TEAMS[0].name} ${getTotal(g,0)} : ${getTotal(g,1)} ${GAME_TEAMS[1].name}</p><p>판정 ${g.calls}회 · 오심 ${g.errors}회 · ${g.errors<=5?'?? 해금 조건 달성':'다시 도전 가능'}</p><div class="gm-options">${g.errors<=5?'<button class="btn primary" id="hiddenTeamStart">?? 해금 · 직접 플레이</button>':''}<button class="btn" id="gameStart">다시 경기하기</button></div></div>`;
+ return `${score}<section class="learn-game surface gm-main ${g.decision?'gm-freeze':''}"><div class="gm-crowd-main"><span class="gm-bubble">📣 ${safe(g.fan||'오늘도 화이팅!!')}</span><div class="inline-controls"><button class="btn sm" id="shoutToggle">직접 외치기</button><button type="button" class="btn sm gm-cold-exit" id="gameColdExit">콜드게임(나가기)</button>${g.auto?'<span class="gm-auto-state"><i class="gm-auto-dot"></i> 자동 진행 중</span>':''}</div></div>${gameShoutOpen?`<div class="gm-shout-picker"><select id="shoutList" aria-label="외칠 응원 문구">${CROWD_CHANTS.map((v,i)=>`<option value="${i}">${safe(v)}</option>`).join('')}</select><button class="btn primary sm" id="shoutSend">외치기</button></div>`:''}${graphicBallpark(g)}<div class="gm-status"><div class="surface-mini"><b>이닝</b><strong>${g.inning}회 ${g.half?'말':'초'}</strong></div><div class="surface-mini"><b>볼 · 스트라이크 · 아웃</b><strong>${g.balls} · ${g.strikes} · ${g.outs}</strong></div><div class="surface-mini"><b>판정 기록</b><strong>${g.calls}회 / 오심 ${g.errors}</strong></div><div class="surface-mini countdown"><b>${g.decision?'판정 제한시간':'게임 속도'}</b><strong>${g.decision?`<span data-gm-clock>${g.countdown}초</span>`:`${g.speed||1}배속`}</strong></div></div><div class="gm-game-ui"><span class="learn-kicker">${g.decision?'경기 일시정지 · 사용자 판정':g.phase==='intro'?`${g.inning}회 ${g.half?'말':'초'} · 준비`:g.auto?'자동 경기 진행':'경기 대기'}</span><h2>${g.decision?g.decision.title:g.phase==='intro'?`${g.inning}회 ${g.half?'말 ▼':'초 ▲'}`:g.last}</h2>${g.decision?gameCardPanel(g):`<p>투구 · 타격 · 진루는 자동 진행 · 중요한 판정에서 카드 선택</p><div class="gm-game-speed"><button class="btn primary" id="gameContinue">${g.auto?'1배속':'경기 시작 / 1배속'}</button><button class="btn" id="gameFastForward">2배속</button>${g.auto?'<button class="btn" id="gamePause">일시정지</button>':''}</div>`}<p class="gm-tiny">가상 야구 경기 · ABS는 게임용 단순화 시연 · 판정 결과에 따라 경기 상황 변화</p></div><details class="gm-log"><summary>최근 경기 기록</summary>${g.log.map(v=>`<div>${safe(v)}</div>`).join('')}</details></section>`;
 }
 function hiddenModePage(){
  const g=umpGame;
@@ -973,8 +1159,8 @@ function hiddenModePage(){
  const myTurn=currentAttack(g)===hiddenTeam;
  return `${score}<section class="surface gm-main"><div class="gm-crowd-main"><span class="gm-bubble">📣 ${safe(g.fan||'끝까지 응원할게!')}</span><button class="btn sm" id="shoutToggle">직접 외치기</button><button type="button" class="btn sm gm-cold-exit" id="gameColdExit">콜드게임(나가기)</button></div>${gameShoutOpen?`<div class="gm-shout-picker"><select id="shoutList">${CROWD_CHANTS.map((v,i)=>`<option value="${i}">${safe(v)}</option>`).join('')}</select><button class="btn primary sm" id="shoutSend">외치기</button></div>`:''}${graphicBallpark(g)}<div class="gm-game-ui"><span class="tag">히든 모드 · 1이닝 파일럿 · 자동 진행 없음</span><h2>${g.phase==='intro'?`${g.inning}회 ${g.half?'말 ▼':'초 ▲'}`:`${myTurn?'공격':'수비'} 전략 선택`}</h2><p>${safe(g.last)} · ${GAME_TEAMS[hiddenTeam].name}</p><div class="gm-options">${g.phase==='intro'?'<button class="btn primary" id="hiddenContinue">이닝 진행</button>':(myTurn?['안타 노리기','장타 노리기','번트 시도']:['직구 승부','변화구 승부','수비 집중']).map((v,i)=>`<button class="btn" data-hidden-act="${i}">${v}</button>`).join('')}</div><p class="gm-tiny">버튼을 눌러야 한 타석씩 진행 · 3아웃 시 공수교대 · 1회 말 종료 후 경기 저장</p></div>${hiddenArchiveHtml()}</section>`;
 }
-function startUmpMatch(hidden=false){stopGameTimers();gameShoutOpen=false;umpGame=freshMatch(hidden);recordAudience(umpGame);render();}
-function gameContinue(){const g=umpGame;if(!g||g.ended)return;if(g.feedback){g.feedback=null;g.decision=null;}stopGameTimers();startAutoFlow(1);render();}
+function startUmpMatch(hidden=false){stopGameTimers();gameShoutOpen=false;umpGame=freshMatch(hidden);recordAudience(umpGame);render();if(!hidden)startAutoFlow(1);}
+function gameContinue(){const g=umpGame;if(!g||g.ended||g.decision)return;startAutoFlow(1);}
 function hiddenAction(idx){
  const g=umpGame;if(!g||g.ended)return;
  // Strategy affects the first plate appearance; remaining at-bats are simulated normally.
@@ -1009,7 +1195,8 @@ function wireUmpGame(){
   window.scrollTo({top:0,behavior:'smooth'});
  };
  if($('gameContinue'))$('gameContinue').onclick=gameContinue;
- if($('gameFastForward'))$('gameFastForward').onclick=()=>{const g=umpGame;if(!g||g.mode==='hidden')return;stopGameTimers();prepareGameTurn(g,true);render();startAutoFlow(2)};
+ if($('gameFastForward'))$('gameFastForward').onclick=()=>startAutoFlow(2);
+ if($('gamePause'))$('gamePause').onclick=()=>{stopGameTimers();render();};
  if($('hiddenTeamStart'))$('hiddenTeamStart').onclick=()=>{umpGame=null;learnState.mode='umpire';document.getElementById('app').innerHTML=learnGamePage().replace('GAME START','GAME START');
   const modal=document.getElementById('modalRoot');modal.innerHTML=`<div class="modal-overlay"><div class="modal-card" style="padding:26px;max-width:480px"><h2>?? 해금 · 팀 선택</h2><p>직접 공격·수비 모드</p><div class="gm-options"><button class="btn" data-hidden-team="0">🐥 서울 삑삑이즈</button><button class="btn" data-hidden-team="1">🐦 과학 오목눈이즈</button></div><button class="btn" id="hiddenCancel">닫기</button></div></div>`;
   modal.querySelectorAll('[data-hidden-team]').forEach(b=>b.onclick=()=>{hiddenTeam=Number(b.dataset.hiddenTeam);modal.innerHTML='';startUmpMatch(true)});modal.querySelector('#hiddenCancel').onclick=()=>{modal.innerHTML='';render()};
@@ -1024,7 +1211,7 @@ function wireUmpGame(){
  };
 
  document.querySelectorAll('[data-hidden-act]').forEach(b=>b.onclick=()=>hiddenAction(Number(b.dataset.hiddenAct)));
- document.querySelectorAll('[data-gm-call]').forEach(b=>b.onclick=()=>{const g=umpGame;if(!g||g.feedback)return;stopGameTimers();const correct=b.dataset.gmCall===g.decision.answer;g.calls++;if(!correct)g.errors++;const e=g.decision;g.feedback={correct};resolveDecision(g,e);recordAudience(g);render()});
+ wireJudgementCards();
  if($('shoutToggle'))$('shoutToggle').onclick=()=>{gameShoutOpen=!gameShoutOpen;render()};
  if($('shoutSend'))$('shoutSend').onclick=()=>{const i=Number($('shoutList').value);umpGame.fan=CROWD_CHANTS[i];gameShoutOpen=false;render()};
  document.querySelectorAll('[data-bell-answer]').forEach(b=>b.onclick=()=>{if(learnState.bellAnswered)return;const correct=Number(b.dataset.bellAnswer)===BELL_QUESTIONS[learnState.bellStep].answer;if(correct)learnState.bellCorrect++;learnState.bellAnswered={correct};render()});
