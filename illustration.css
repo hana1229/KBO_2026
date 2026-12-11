@@ -1,0 +1,60 @@
+/* Actual raster illustrations, isolated from generated artwork. Original logos, players and cards remain untouched. */
+body{background:#e8f0f7!important;}#header{background:#f7fafc!important;box-shadow:0 2px 0 #c9d9e5!important;}
+#main>section:first-child h1{margin:0 0 6px!important;line-height:1.18!important;}
+#stairs{display:block!important;position:relative!important;isolation:isolate!important;width:min(100%,calc(168dvh - 302px))!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:765/455!important;margin:0 auto!important;padding:0!important;background:transparent url('assets/illustrated/podium.png') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;overflow:visible!important;}
+#stairs .v5-podium{position:absolute!important;display:block!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;max-height:none!important;background:none!important;border:0!important;box-shadow:none!important;transform:none;}
+#stairs .v5-podium .v5-plinth{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:clamp(8px,1.7vw,25px) 0 0!important;background:none!important;box-shadow:none!important;gap:3px!important;border:0!important;color:#294660!important;}
+#stairs .v5-plinth:before,#stairs .v5-plinth:after{display:none!important;content:none!important;}
+#stairs .v5-plinth b{color:#294660!important;font-size:clamp(13px,2.4vw,35px)!important;line-height:1!important;}
+#stairs .v5-plinth strong{color:#294660!important;font-size:clamp(9px,1.35vw,19px)!important;line-height:1.1!important;}
+#stairs .v5-plinth small{display:none!important;}
+#stairs .v5-podium:first-child .v5-plinth{padding-top:clamp(24px,5.7vw,82px)!important;}
+#stairs .v5-podium:first-child .v5-plinth b,#stairs .v5-podium:first-child .v5-plinth strong{color:#805e30!important;}
+#stairs .v5-podium:nth-child(n+8) .v5-plinth{padding-top:clamp(5px,.7vw,11px)!important;gap:1px!important;}
+#stairs .v5-podium-token{left:50%!important;transform:translateX(-50%)!important;bottom:calc(100% - 9px)!important;width:94%!important;max-width:none!important;filter:drop-shadow(0 3px 2px #30476022)!important;}
+#stairs .v5-podium:first-child .v5-podium-token{width:85%!important;}
+#stairs .v5-podium:hover .v5-podium-token{transform:translate(-50%,-5px)!important;}
+#stairs .v5-podium.chosen .v5-plinth{outline:0!important;}
+#stairs .v5-podium.chosen .v5-podium-token{filter:drop-shadow(0 0 5px var(--team))!important;}
+#stairs .v5-podium:nth-child(1){left:4.4444%!important;width:13.7255%!important;top:22.6374%!important;height:62.8571%!important;}
+#stairs .v5-podium:nth-child(2){left:18.1699%!important;width:9.1503%!important;top:30.1099%!important;height:55.3846%!important;}
+#stairs .v5-podium:nth-child(3){left:27.3203%!important;width:9.0196%!important;top:36.7033%!important;height:48.7912%!important;}
+#stairs .v5-podium:nth-child(4){left:36.3399%!important;width:9.0196%!important;top:42.4176%!important;height:43.0769%!important;}
+#stairs .v5-podium:nth-child(5){left:45.3595%!important;width:9.2810%!important;top:48.1319%!important;height:37.3626%!important;}
+#stairs .v5-podium:nth-child(6){left:54.6405%!important;width:8.3660%!important;top:53.4066%!important;height:32.0879%!important;}
+#stairs .v5-podium:nth-child(7){left:63.0065%!important;width:8.4967%!important;top:58.0220%!important;height:27.4725%!important;}
+#stairs .v5-podium:nth-child(8){left:71.5033%!important;width:8.4967%!important;top:62.1978%!important;height:23.2967%!important;}
+#stairs .v5-podium:nth-child(9){left:80.0000%!important;width:7.9739%!important;top:66.8132%!important;height:18.6813%!important;}
+#stairs .v5-podium:nth-child(10){left:87.9739%!important;width:8.4967%!important;top:70.7692%!important;height:14.7253%!important;}
+
+/* Illustrated covers are empty of generated characters and lettering. Live titles and original art overlay them. */
+.v6-package{background:#f8fafb!important;border:0!important;border-radius:24px!important;box-shadow:0 5px 18px #30476012!important;}
+.v6-cover.ump,.v6-cover.quiz{background-color:transparent!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;aspect-ratio:366/467!important;overflow:visible!important;}
+.v6-cover.ump{background-image:url('assets/illustrated/package-umpire.png')!important;}
+.v6-cover.quiz{background-image:url('assets/illustrated/package-goldenbell.png')!important;}
+.v6-cover h2{margin:0!important;padding:5% 7% 0!important;text-align:center!important;color:#274968!important;font-size:clamp(15px,1.8vw,27px)!important;line-height:1.15!important;text-shadow:0 1px 3px #fff8!important;}
+.v6-cover>img{height:53%!important;width:72%!important;left:10%!important;bottom:9%!important;object-fit:contain!important;}
+.v6-cover .v6-covercard{height:37%!important;width:28%!important;left:58%!important;bottom:12%!important;}
+.v6-playing #play.v5-quiz section{background:#dbe8ef url('assets/illustrated/classroom-desks.png') center/cover no-repeat!important;}
+.v6-playing #play.v5-quiz section:before,.v6-playing #play.v5-quiz section:after{display:none!important;content:none!important;}
+.v6-playing #play.v5-quiz #scene img{display:block!important;margin-inline:auto!important;object-fit:contain!important;}
+/* The page itself is a scanned-looking illustration, not a CSS border construction. */
+.book{background:transparent url('assets/illustrated/rulebook-page.png') center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:clamp(20px,3vh,34px) 6% 5vh 4%!important;}
+.book:before,.book:after{display:none!important;content:none!important;}
+.book #levels{left:calc(100% - 17px)!important;top:14%!important;padding-left:0!important;gap:6px!important;}
+.book #levels button{background:transparent url('assets/illustrated/bookmark.png') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:50px!important;padding:8px 5px!important;color:#294660!important;}
+.book #levels button.active{filter:saturate(1.5) brightness(.86)!important;color:#173e60!important;font-weight:900!important;}
+.book .book-content{background:transparent!important;}
+.book footer{background:transparent!important;}
+/* Hand-painted button shells with live text. Exclude original cards, team tokens and data points. */
+#header nav button:not(.active),#favoriteBtn,.v6-package-controls button:not(.active):not(.v6-start),.choices button:not(.active):not(.team-choice),.v6-opts button:not(.active){background:transparent url('assets/illustrated/button-normal.png') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:999px!important;color:#294660!important;}
+#header nav button.active,.v6-package-controls button.active,.v6-package-controls .v6-start,.choices button.active,.v6-opts button.active{background:transparent url('assets/illustrated/button-active.png') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:999px!important;color:#fff!important;}
+#header nav button:hover,.v6-package-controls button:hover:not(:disabled),.choices button:hover:not(:disabled){filter:brightness(.96)!important;}
+#header nav button:focus-visible,.v6-package-controls button:focus-visible,.choices button:focus-visible{outline:2px solid #30577b!important;outline-offset:3px!important;}
+.v6-playing #score,.v6-playing #bso{background:#3d6081 url('assets/illustrated/scoreboard.png') center/100% 100% no-repeat!important;border:0!important;}
+.v5-close,.book .v6-book-close,.scene-replay{background:transparent url('assets/illustrated/close.png') center/contain no-repeat!important;border:0!important;box-shadow:none!important;font-size:0!important;}
+.scene-replay{background-image:url('assets/illustrated/replay.png')!important;}
+.ix-ball{background:#fffaf0!important;border:1px solid #c9b8aa!important;color:#304760!important;}
+.ix-ball.ix-picked{background:#d7e6f1!important;color:#304760!important;}
+.v5-card-stats,.v5-stat-strip,.v5-stat-strip>div,.v5-card-stats>span{background:transparent!important;border:0!important;box-shadow:none!important;}
+@media(max-width:850px){#stairs{width:100%!important;}#stairs .v5-podium:first-child .v5-plinth{padding-top:5.4vw!important;}.book{padding-left:5vw!important;padding-right:6vw!important;}}
