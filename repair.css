@@ -1,0 +1,49 @@
+/* Remove obsolete button artwork globally; retain original card artwork. */
+html body button::before,html body button::after{content:none!important;display:none!important;mask:none!important;background:none!important}
+html body #stairs button.v5-podium,html body #stairs button.v5-podium:hover,html body #stairs button.v5-podium .v5-plinth{background:transparent!important;box-shadow:none!important;outline:0!important;border:0!important}
+html body #main>section:first-child{justify-content:flex-start!important;min-height:0!important;padding:clamp(12px,3vh,30px) 0 20px!important;overflow:visible!important}
+html body #main>section:first-child h1{font-size:clamp(26px,3.5vw,54px)!important;margin:0 0 24px!important;line-height:1.2!important}
+html body #stairs{width:min(100%,calc((100dvh - 225px)*1.68))!important;margin:28px auto 0!important;min-width:0!important}
+html body button.v5-close,html body .book button.v6-book-close,html body button.scene-replay{background:#416e98!important;color:white!important;font-size:27px!important;font-weight:600!important;line-height:1!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;box-shadow:none!important;z-index:150!important}
+html body button.v5-close[hidden]{display:none!important}html body .book button.v6-book-close{position:absolute!important;right:6%!important;top:4%!important}html body button.scene-replay{position:absolute!important;right:12px!important;top:12px!important}
+/* Original card frame: extend portrait below the white curved edge, then mask against the frame's colored region. */
+html body .v6-front .v6-portrait{inset:5% 5% auto!important;width:90%!important;height:65%!important;overflow:hidden!important;clip-path:polygon(0 0,100% 0,100% 100%,54% 100%,45% 84%,0 84%)!important}
+html body .v6-front .v6-face{inset:auto 0 -7% 0!important;width:100%!important;height:106%!important;object-fit:contain!important;object-position:center bottom!important;clip-path:none!important}
+html body .v6-front .v6-cardtext{inset:71% 6% 4%!important;height:25%!important;gap:3px!important}
+html body .v5-player-side{max-height:76dvh!important;min-height:0!important;overflow:hidden!important}
+html body .v5-player-side #v5sideList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:max-content!important;align-content:start!important;align-items:start!important;min-height:0!important;max-height:66dvh!important;overflow-y:auto!important;overflow-x:hidden!important;gap:9px!important;padding:2px!important}
+html body #v5sideList button.v5-mini{width:100%!important;height:auto!important;aspect-ratio:691/909!important;min-height:0!important;max-height:none!important;flex:none!important;display:block!important;align-self:start!important}
+html body #v5sideList .mini-frame{width:100%!important;height:100%!important;object-fit:fill!important}
+html body #v5sideList .mini-face{inset:5% 7% auto!important;width:86%!important;height:63%!important;object-fit:contain!important;object-position:center bottom!important;clip-path:polygon(0 0,100% 0,100% 100%,56% 100%,46% 86%,0 86%)!important}
+html body #v5sideList .v5-mini b{bottom:9%!important;background:transparent!important;font-size:clamp(10px,1vw,15px)!important;white-space:nowrap!important}
+/* Paper image is inset into a real content layout, with attached tabs. */
+html body #book.book{width:min(68vw,780px)!important;left:-8px!important;top:5vh!important;bottom:5vh!important;padding:5vh 8% 6vh 5%!important;box-sizing:border-box!important;background:#fff5e3 url('assets/illustrated/rulebook-page.png') center/100% 100% no-repeat!important;border-radius:0 24px 24px 0!important;box-shadow:5px 5px 0 #adc0d0,12px 10px 20px #29466030!important;overflow:visible!important;gap:8px!important}
+html body #book h2{flex:none!important;padding-right:38px!important;margin:0!important;font-size:26px!important}
+html body #book #bookSearch{flex:none!important;width:100%!important;min-width:0!important;font-size:15px!important;box-sizing:border-box!important}
+html body #book>.choices:not(#levels){flex:none!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important}
+html body #book>.choices:not(#levels) button{flex:1 1 0!important;min-width:0!important;font-size:13px!important;white-space:normal!important;padding:8px!important}
+html body #book #bookContent{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 8px 0 0!important;max-width:100%!important;box-sizing:border-box!important}
+html body #book .entry p{overflow-wrap:anywhere!important;font-size:16px!important}html body #book .entry h3{font-size:18px!important}html body #book .v5-book-chapter{font-size:20px!important}
+html body #book footer{flex:none!important;padding:4px 0!important;margin:0!important;background:transparent!important;min-height:35px!important;border:0!important}
+html body #book #levels{left:calc(100% - 12px)!important;top:17%!important;width:105px!important;gap:5px!important;z-index:-1!important}
+html body #book #levels button{background:#afc9df url('assets/illustrated/bookmark.png') center/100% 100% no-repeat!important;border-radius:0 16px 16px 0!important;padding:10px 8px 10px 14px!important;font-size:13px!important;min-height:48px!important;box-shadow:none!important}
+html body #book #levels button.active{background-color:#739abd!important;color:#173e60!important}
+/* Single horizontal illustrated package, not a box inside a white card. */
+html body #games .v6-package{position:relative!important;background:#afcce0 url('assets/illustrated/package-umpire-front.png') center/cover no-repeat!important;border:0!important;border-radius:18px!important;box-shadow:7px 9px 0 #6388ac,9px 12px 17px #29466026!important;overflow:hidden!important;min-height:320px!important;padding:20px!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+html body #games .v6-package:has(.quiz){background-image:url('assets/illustrated/package-goldenbell-front.png')!important}
+html body #games .v6-cover.ump,html body #games .v6-cover.quiz{background:transparent!important;box-shadow:none!important;border:0!important;aspect-ratio: .82!important}
+html body #games .v6-cover h2{color:#173b5a!important;background:#f5f4e8dd!important;border-radius:14px!important;padding:8px!important;font-size:clamp(16px,1.7vw,25px)!important}
+html body #games .v6-package-controls{background:#f4f7f8e8!important;border-radius:18px!important;padding:14px!important;gap:9px!important}
+html body #games .v6-package-controls .v6-start{background:#416e98!important;color:white!important}
+/* Both game panels share the same field-height canvas, including the card hand. */
+html body.v6-playing #play:not(.v5-quiz) #gameLayout{align-items:stretch!important;gap:12px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}
+html body.v6-playing #play:not(.v5-quiz) #gameLayout>div{position:relative!important;background:#9db45e!important;border-radius:20px!important;overflow:hidden!important;min-height:clamp(300px,59vh,620px)!important;padding-bottom:12px!important}
+html body.v6-playing #play:not(.v5-quiz) #gameField{height:clamp(230px,46vh,460px)!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important}
+html body.v6-playing #play:not(.v5-quiz) #scene{height:clamp(180px,36vh,380px)!important;max-height:none!important;aspect-ratio:auto!important;border-radius:0!important}
+html body.v6-playing #play:not(.v5-quiz) #question{padding:5px 12px!important;margin:0!important;background:#9db45e!important;color:#173b3a!important}
+html body.v6-playing #play:not(.v5-quiz) .field-bottom{padding:5px 12px!important;color:#173b3a!important}
+html body.v6-playing #play:not(.v5-quiz) #answers.ump-hand{padding:5px 8px 12px!important;background:transparent!important}
+html body.v6-playing #play:not(.v5-quiz) #score{border:0!important;outline:0!important;box-shadow:none!important;background:#385c80 url('assets/illustrated/scoreboard.png') center/100% 100% no-repeat!important}
+html body .v5-stat-strip,html body .v5-stat-strip>div{background:transparent!important;box-shadow:none!important}
+html body .v5-token-pool{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:8px!important;max-width:100%!important}html body .v5-token-pool button{width:100%!important;min-width:0!important;max-width:75px!important;background:none!important}
+@media(max-width:760px){html body #book.book{width:calc(100vw - 78px)!important;padding:4vh 10% 6vh 5%!important}html body #book #levels{width:83px!important}html body #games .v6-package{grid-template-columns:1fr 1fr!important;padding:10px!important}html body #stairs{width:100%!important}html body.v6-playing #play:not(.v5-quiz) #gameLayout{grid-template-columns:1fr!important}}
