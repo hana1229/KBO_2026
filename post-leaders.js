@@ -1,0 +1,1 @@
+window.POST_LEADERS={"HR": [{"name": "김도영", "team": "KIA", "value": 4}], "H": [{"name": "구자욱", "team": "삼성", "value": 13}, {"name": "박승규", "team": "삼성", "value": 13}], "R": [{"name": "박승규", "team": "삼성", "value": 10}], "SO": [{"name": "페덱", "team": "삼성", "value": 18}]};

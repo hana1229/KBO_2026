@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hana1229.github.io/KBO_2026/sitemap.xml

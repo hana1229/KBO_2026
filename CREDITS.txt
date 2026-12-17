@@ -1,0 +1,6 @@
+야린이 도감 | 2026 KBO 야구 입문 정보디자인
+기획·UI 디자인·캐릭터 및 일러스트: 김수정
+코드 구현 보조: ChatGPT (OpenAI)
+기록 데이터 참조: KBO 공식 홈페이지 (https://www.koreabaseball.com/), 기존 데이터 파일에 명시된 KBO Dashboard (https://kbo-dashboard.co.kr/stats/monthly/).
+서체: Pretendard (https://github.com/orioncactus/pretendard), SIL Open Font License 1.1; Jua (https://fonts.google.com/specimen/Jua), SIL Open Font License 1.1. 외부 웹폰트로 로드.
+프로야구 구단명과 관련 상표의 권리는 각 권리자에게 있습니다. 본 프로젝트는 교육용 비공식 작품이며 KBO 및 구단의 공식 서비스가 아닙니다. 출처 표기는 데이터 및 상표의 재배포 허락을 의미하지 않습니다. 데이터 이용조건 및 공개 배포 권한은 별도 확인이 필요합니다.
