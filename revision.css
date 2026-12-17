@@ -1,0 +1,62 @@
+/* Feedback pass: original art is preserved; frame geometry and hierarchy are corrected. */
+html body #header nav button{background-size:100% 100%!important;min-width:0!important;flex:1 1 0!important;max-width:150px!important;min-height:44px!important;padding:8px 10px!important;color:#2e5488!important}
+html body #header nav button.active{background:transparent url('assets/source/nav-active.webp') center/100% 100% no-repeat!important;color:#fff!important}
+html body #header nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:0!important}
+html body #header #favoriteBtn{background:transparent url('assets/source/myteam.webp') center/contain no-repeat!important;color:#2e5488!important}
+html body .y-player-card .v6-front,html body .y-player-card .v6-back,html body .y-mini{border:2px solid var(--team)!important;border-radius:12px!important;box-sizing:border-box!important}
+html body .y-player-card .v6-face{left:10%!important;top:6%!important;width:80%!important;height:59%!important;object-fit:contain!important;object-position:center center!important;transform:none!important}
+html body .y-player-card .v6-cardtext{align-items:center!important;text-align:center!important;inset:67% 5% 4%!important;width:90%!important}
+html body .y-mini .mini-face{inset:6% 9% auto!important;width:82%!important;height:61%!important;object-position:center!important;transform:none!important}
+html body #detail #detailBody,html body #detail .y-detail-card{border:3px solid var(--team-color,#31558a)!important;border-image:none!important;border-radius:20px!important;background:#fff!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--team-color,#31558a) 13%,white)!important}
+html body #detail.v5-player-dialog #detailBody{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+html body #detail:not(.v5-player-dialog) #detailBody{background:linear-gradient(180deg,color-mix(in srgb,var(--team-color) 9%,white),white 300px)!important}
+html body #detail h2,html body #detail h3{color:var(--team-color,#31558a)!important}
+html body #detail .choices button,html body #detail .y-zoom-controls button,html body #detail .ix-tabs button{border:1px solid var(--team-color)!important;background:white!important;color:var(--team-color)!important;border-radius:999px!important}
+html body #detail .choices button.active,html body #detail .ix-tabs button.active,html body #detail .v5-close{background:var(--team-color)!important;color:white!important}
+html body #detail .v5-stat-strip,html body #detail .v5-metrics,html body #detail .ix-panel{border-radius:14px!important;background:color-mix(in srgb,var(--team-color) 4%,white)!important;padding:12px!important;border:1px solid color-mix(in srgb,var(--team-color) 25%,white)!important}
+html body #detail .v5-team-players{gap:14px!important}
+html body .v5-track em{border-left:2px dashed #42474b!important;z-index:3!important;filter:drop-shadow(1px 0 white)}
+html body .v5-barline.y-average-row{color:#42474b!important;font-weight:700!important;grid-template-columns:72px minmax(0,1fr) 52px!important}
+html body .y-average-row .v5-track{background:#e5e7e9!important}
+html body .v5-token-pool{max-width:720px!important;width:min(100%,720px)!important;border-radius:24px!important;padding:10px 18px!important;box-sizing:border-box!important}
+html body .v5-drop{width:clamp(105px,18vw,220px)!important;max-width:none!important;min-width:0!important}
+html body .v5-drop img{max-width:none!important;display:block!important}
+html body .y-homer-field{padding-top:calc(30px + var(--hr-rows,1)*23px)!important;aspect-ratio:auto!important;overflow:visible!important;position:relative!important;background:#f7f8f5!important;border-radius:14px!important}
+html body .y-homer-art{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important;object-fit:contain!important}
+html body .y-homer-ball{top:calc(var(--hr-y,5)*2.8px + 12px)!important;width:22px!important}
+html body .side-index #bookTab{width:52px!important;height:114px!important;background-size:contain!important;writing-mode:vertical-rl!important;font-family:ui-rounded,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-size:15px!important}
+html body #book.book{width:min(75vw,930px)!important;inset:calc(var(--header-h) + 8px) auto 0 0!important;height:auto!important;padding:30px 13% 34px 5%!important;background-image:none!important;isolation:isolate;box-sizing:border-box!important}
+html body #book.book::before,html body #book.book::after{content:'';position:absolute;pointer-events:none;z-index:-1;background-repeat:no-repeat;background-position:left top;background-size:100% auto;width:100%;height:max(100%,77vw);top:0;left:0}
+html body #book.book::before{background-image:url('assets/source/book-page-3.webp');transform:translate(18px,12px);filter:drop-shadow(2px 0 0 #6c90b5)}
+html body #book.book::after{background-image:var(--book-source);background-color:transparent;transform:none;filter:drop-shadow(1px 3px 1px #435c7c35)}
+html body #book #levels{z-index:1!important;left:calc(100% - 9%)!important;top:13%!important;width:clamp(60px,8vw,108px)!important}
+html body #book #levels button{min-height:76px!important;background-size:contain!important;padding:8px 10px!important}
+html body #book .v6-book-close{top:auto!important;bottom:15px!important;right:12%!important;width:42px!important;height:42px!important;background:#fff url('assets/source/close-disc.webp') center/contain no-repeat!important;color:#31558a!important;border:0!important}
+html body #book footer{margin-right:45px!important}
+html body #book #bookContent{background:white!important;border-radius:10px!important;padding:8px 12px!important}
+html body .y-rank-heading{font-family:ui-rounded,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important}
+html body .y-rank-heading .rank-curved{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+html body .y-game-package{background-size:contain!important;max-height:none!important;aspect-ratio:544/716!important}
+html body .y-game-cover img{object-fit:contain!important}
+html body #play.y-ump .y-game-right{background:#b1c779 url('assets/source/game-umpire-inner.webp') center/100% 100% no-repeat!important;border-radius:18px!important;padding:12px!important;overflow:visible!important}
+html body #play.y-ump #answers.ump-hand{padding:10px 0 15px!important;gap:0!important;overflow:visible!important}
+html body #play.y-ump #answers.ump-hand .answer-card{max-width:180px!important;max-height:240px!important;width:22%!important;flex:0 1 22%!important;margin-inline:-1%!important}
+html body #play.y-ump #gameField .field-bg{object-fit:fill!important}
+html body #play .y-cheer-button{align-self:center;background:white url('assets/source/boo.webp') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#31558a!important;font-family:ui-rounded,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-weight:800!important;width:140px!important;min-height:46px!important;padding:8px 14px!important}
+html body #play.y-ump .cheer{z-index:9!important;min-height:0!important;min-width:32%!important;padding:8% 6%!important;font-size:clamp(11px,1.2vw,16px)!important;line-height:1.25!important}
+html body #main .y-home-section{padding-inline:clamp(12px,4vw,60px)!important;box-sizing:border-box!important}
+@media(max-width:900px){html body #header nav button{max-width:130px!important;min-height:36px!important;font-size:12px!important}html body #book.book{width:calc(100vw - 80px)!important;padding:25px 12% 25px 5%!important}html body #book.book::before,html body #book.book::after{height:100%!important;background-size:100% auto!important}html body #play.y-ump #answers.ump-hand .answer-card{max-height:190px!important}}
+@media(max-width:600px){html body #header nav{gap:4px!important}html body #header nav button{padding:5px 3px!important;font-size:11px!important;min-height:32px!important}html body .side-index #bookTab{width:30px!important;height:80px!important;font-size:11px!important}html body .v5-token-pool{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;max-width:330px!important}html body .v5-drop{width:110px!important}html body #book.book{width:calc(100vw - 53px)!important;inset:calc(var(--header-h) + 4px) auto 0 0!important;padding:17px 11% 20px 4%!important;background:white!important;border:2px solid #31558a!important;border-radius:0 18px 0 0!important}html body #book.book::after{background-size:100% auto!important}html body #book #levels{left:calc(100% - 9px)!important;width:56px!important}html body #book #levels button{min-height:56px!important;font-size:10px!important}html body #book .v6-book-close{right:8%!important;bottom:10px!important;width:34px!important;height:34px!important}html body #detail .v5-metrics,html body #detail .ix-panel{padding:6px!important}html body .y-homer-ball{width:16px!important}html body #play.y-ump #answers.ump-hand .answer-card{max-height:155px!important}}
+@media(prefers-reduced-motion:reduce){html body .y-pitch-svg animateMotion{display:none}}
+/* Paper silhouette uses a correctly proportioned source layer over a continuous paper surface. */
+html body #book.book{background:linear-gradient(90deg,#fff 0 87%,transparent 87%)!important}
+html body #book.book::before{z-index:-2;background-size:100% auto!important;filter:drop-shadow(2px 2px 0 #6c90b5)}
+html body #book.book::after{background-size:100% auto!important}
+html body #book .v5-master-tabs{position:relative;z-index:2}
+html body #detail .y-player-metrics.v5-metrics{border-radius:14px!important}
+html body #play.y-ump .y-game-right{background:#a4bd68!important}
+html body #games .y-game-controls{background:transparent!important}
+html body #games .y-game-package.ump .y-game-controls{background:url('assets/source/game-umpire-inner.webp') center/100% 100% no-repeat!important;border-radius:12px!important;padding:10px!important}
+html body #games .y-game-package.quiz .y-game-controls{background:url('assets/source/game-quiz-inner.webp') center/100% 100% no-repeat!important;border-radius:12px!important;padding:10px!important}
+html body #games .y-game-method{color:#24446b!important}
+@media(max-width:600px){html body #book.book{background:white!important}html body #book.book::before{transform:translate(8px,8px)!important}}
