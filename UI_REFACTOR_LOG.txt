@@ -1,0 +1,165 @@
+Removed explicit selector branches from previous styles: 164
+index inline: header
+index inline: header strong
+index inline: header
+index inline: header
+index inline: header strong
+index inline: header nav
+index inline: .favorite-wrap
+index inline: header
+site.css: header
+site.css: header
+site.css: header nav
+site.css: .header-logo
+site.css: #favoriteBtn
+site.css: #favoriteBtn img
+site.css: header
+site.css: header nav
+site.css: header nav button
+site.css: #favoriteBtn
+site.css: #favoriteBtn img
+site.css: header
+site.css: .header-logo
+site.css: header nav button
+site.css: header
+site.css: header nav button
+site.css: header
+site.css: header nav button.active
+site.css: header nav button:hover
+site.css: header nav button
+site.css: #favoriteBtn
+site.css: #favoriteBtn::before
+site.css: header nav button
+site.css: header
+site.css: header nav
+site.css: header nav button
+site.css: header nav button:hover
+site.css: header nav button.active
+site.css: header
+site.css: header nav button
+site.css: #header nav button
+site.css: #favoriteBtn
+site.css: header
+site.css: #header nav button.active
+site.css: #header nav button
+site.css: #favoriteBtn
+site.css: .v6-playing header
+site.css: .v6-playing header .header-logo
+site.css: #header
+site.css: #header nav
+site.css: #header nav button
+site.css: #header nav button.active
+site.css: .v6-playing #header
+site.css: .v6-playing #header nav button
+site.css: #header nav button
+site.css: #header
+site.css: #header nav
+site.css: #header nav button
+site.css: #header nav button.active
+site.css: #header .header-logo
+site.css: #header nav button.active
+site.css: #header
+site.css: #header nav button
+site.css: html body #header
+site.css: html body #header strong
+site.css: html body #header .header-logo
+site.css: html body #header nav
+site.css: html body #header nav button
+site.css: html body #favoriteBtn
+site.css: html body #header nav button.active
+site.css: html body #favoriteBtn
+site.css: html body #favoriteBtn img
+site.css: html body .favorite-wrap
+site.css: html body #header
+site.css: html body #header nav
+site.css: html body #header nav button
+site.css: html body #header .header-logo
+site.css: html body #favoriteBtn
+site.css: html body #favoriteBtn img
+site.css: html body #header
+site.css: html body #header nav
+site.css: html body #header nav button
+site.css: html body #header nav button.active
+site.css: html body #header nav button:hover
+site.css: html body #header .favorite-wrap
+site.css: html body #header
+site.css: html body #header nav
+site.css: html body #header nav button
+site.css: html body #header nav button.active
+site.css: html body #header nav button:hover
+site.css: .season-toggle
+site.css: .park-switch
+site.css: .season-toggle button
+site.css: .park-switch button
+site.css: .season-toggle button[aria-pressed=true]
+site.css: .park-switch button[aria-pressed=true]
+site.css: .season-toggle button:active
+site.css: .park-switch button:active
+site.css: html body #header
+site.css: html body #header nav
+site.css: html body #header nav button
+site.css: html body #header nav button.active
+site.css: html body #favoriteBtn
+site.css: html body .season-toggle
+site.css: html body .park-switch
+site.css: html body .season-toggle button
+site.css: html body .park-switch button
+site.css: html body .season-toggle button[aria-pressed=true]
+site.css: html body .park-switch button[aria-pressed=true]
+site.css: html body #header
+site.css: html body #header nav button
+site.css: html body #header nav button
+site.css: html body #header nav button.active
+site.css: html body #header nav button:hover
+site.css: html body #header nav button:not(.active):hover
+site.css: html body #main .y-home-section .season-toggle
+site.css: html body #header nav button
+site.css: html body #header nav button.active
+site.css: html body #header nav button:hover
+feedback-r4.css: html body #header
+feedback-r4.css: html body #header nav
+feedback-r4.css: html body #header nav button
+feedback-r4.css: html body #header nav button.active
+feedback-r4.css: html body #header nav button:hover
+feedback-r4.css: html body #header nav button:hover
+feedback-r4.css: html body #header nav button:active
+feedback-r4.css: html body .season-toggle button
+feedback-r4.css: html body .park-switch button
+feedback-r4.css: html body .season-toggle button[aria-pressed=true]
+feedback-r4.css: html body .park-switch button[aria-pressed=true]
+feedback-r4.css: html body #header nav button
+feedback-r4.css: html body #header nav button.active
+feedback-r4.css: html body #header nav button:hover
+feedback-r4.css: html body #header nav button
+feedback-r4.css: html body #header nav button:hover
+feedback-r4.css: html body #header nav button.active
+feedback-r4.css: html body #header nav button.active
+feedback-r4.css: html body #header nav button.active:hover
+feedback-r4.css: html body #header
+feedback-r4.css: html body #header nav
+feedback-r4.css: html body #favoriteBtn
+feedback-r4.css: html body .season-toggle button
+feedback-r4.css: html body .park-switch button
+feedback-r4.css: html body .season-toggle button::before
+feedback-r4.css: html body .park-switch button::before
+feedback-r4.css: html body .season-toggle button[aria-pressed=true]
+feedback-r4.css: html body .park-switch button[aria-pressed=true]
+feedback-r4.css: html body .season-toggle button[aria-pressed=true]::before
+feedback-r4.css: html body .park-switch button[aria-pressed=true]::before
+feedback-r4.css: html body .season-toggle button:hover
+feedback-r4.css: html body .park-switch button:hover
+feedback-r4.css: html body .season-toggle button:active
+feedback-r4.css: html body .park-switch button:active
+feedback-r4.css: html body #header nav button
+feedback-r4.css: html body #header nav button.active
+feedback-r4.css: html body #header nav button:hover
+feedback-r4.css: html body .season-toggle button
+feedback-r4.css: html body .park-switch button
+feedback-r4.css: html body .season-toggle button:hover
+feedback-r4.css: html body .park-switch button:hover
+feedback-r4.css: html body .season-toggle button[aria-pressed=true]
+feedback-r4.css: html body .park-switch button[aria-pressed=true]
+feedback-r4.css: html body .season-toggle button[aria-pressed=true]:hover
+feedback-r4.css: html body .park-switch button[aria-pressed=true]:hover
+feedback-r4.css: html body .season-toggle button::before
+feedback-r4.css: html body .park-switch button::before
