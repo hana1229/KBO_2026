@@ -1,0 +1,1 @@
+window.YARINI_INTRO_FRAMES=[];
