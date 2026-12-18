@@ -1,26 +1,86 @@
-/* Only the seven requested areas. Book artwork, content and tabs have separate layers. */
-html body #book.book {--book-w:min(690px,calc(100vw - 70px),calc((100dvh - 44px)*1.295));--book-ratio:930/718;position:fixed!important;inset:auto auto 12px 8px!important;width:var(--book-w)!important;height:auto!important;aspect-ratio:var(--book-ratio)!important;min-height:0!important;max-height:none!important;max-width:none!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:calc(var(--book-w)*.055) calc(var(--book-w)*.20) calc(var(--book-w)*.055) calc(var(--book-w)*.065)!important;background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;isolation:isolate;overflow:visible!important;z-index:55!important;animation:none!important;}
-html body #book.book[data-level="2"] {--book-ratio:914/783;--book-w:min(690px,calc(100vw - 70px),calc((100dvh - 44px)*1.167));}
+/* FINAL BOOK ONLY — source artwork in three independent, non-negative layers.
+   The front sheet and each rear sheet retain their native aspect ratios. */
+html body #book.book {
+  --book-w:min(690px,calc((100vw - 16px)/1.12),calc((100dvh - 24px)/1.01));
+  --book-ratio:930/718;
+  position:fixed!important;
+  inset:auto auto -8px 4px!important;
+  width:var(--book-w)!important;
+  height:auto!important;
+  aspect-ratio:var(--book-ratio)!important;
+  min-height:0!important;max-height:none!important;max-width:none!important;
+  box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;
+  gap:6px!important;
+  padding:calc(var(--book-w)*.065) calc(var(--book-w)*.21) calc(var(--book-w)*.085) calc(var(--book-w)*.065)!important;
+  background:transparent!important;border:0!important;border-image:none!important;
+  border-radius:0!important;box-shadow:none!important;
+  isolation:isolate!important;overflow:visible!important;z-index:55!important;
+  transform:none!important;opacity:1!important;animation:none!important;
+}
+html body #book.book[data-level]{background:transparent!important}
+html body #book.book[data-level="2"]{--book-ratio:914/783;aspect-ratio:914/783!important}
 html body #book.book[hidden]{display:none!important}
-html body #book.book::before{content:"";position:absolute;inset:0;background:var(--book-source,url('assets/source/book-page-1.webp')) center/contain no-repeat;z-index:-1;pointer-events:none;display:block!important}
+/* rear sheet artwork: visibly separated 6% and 12% above the active sheet */
+html body #book.book .r2-book-pages{
+  position:absolute!important;inset:0!important;display:block!important;
+  z-index:0!important;pointer-events:none!important;background:none!important;
+  overflow:visible!important;opacity:1!important;
+}
+html body #book.book .r2-book-pages img{
+  position:absolute!important;inset:auto!important;
+  left:3.5%!important;top:calc(var(--book-w)*-.06)!important;
+  width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:top left!important;
+  transform:none!important;z-index:1!important;filter:brightness(.91)!important;
+  opacity:1!important;visibility:visible!important;
+}
+html body #book.book .r2-book-pages img:first-child{
+  left:7%!important;top:calc(var(--book-w)*-.12)!important;
+  z-index:0!important;filter:brightness(.83)!important;
+}
+/* front sheet above both rear images; content above the front sheet */
+html body #book.book::before{
+  content:""!important;position:absolute!important;inset:0!important;
+  background-image:var(--book-source,url('assets/source/book-page-1.webp'))!important;
+  background-color:transparent!important;background-position:top left!important;
+  background-repeat:no-repeat!important;background-size:contain!important;
+  z-index:1!important;pointer-events:none!important;display:block!important;
+  opacity:1!important;transform:none!important;
+}
 html body #book.book::after{display:none!important;content:none!important}
-html body #book .r2-book-pages{position:absolute;inset:0;z-index:-2;pointer-events:none;display:block!important;background:none!important}
-html body #book .r2-book-pages img{position:absolute;inset:auto 0 0 auto;width:100%;height:100%;object-fit:contain;object-position:right bottom;transform:translate(9px,-7px);filter:brightness(.96);}
-html body #book .r2-book-pages img:first-child{transform:translate(18px,-14px);filter:brightness(.91)}
-html body #book h2{flex:none;margin:0!important;text-align:center;font-size:clamp(16px,2vw,24px)!important;color:#315477}
-html body #book #bookSearch{flex:none;width:100%;box-sizing:border-box;min-height:28px;height:32px;margin:0;padding:5px 10px;border:1.5px solid #8bb4d3!important;border-radius:99px;background:#fff;outline:0;box-shadow:none;font-size:12px}
-html body #book #bookSearch:focus-visible{border-color:#315477!important}
-html body #book>.choices:not(#levels){flex:none;display:flex!important;flex-wrap:wrap;gap:4px;margin:0;padding:0;background:none}
-html body #book>.choices:not(#levels)>button{flex:1 1 22%;min-width:0;min-height:27px;padding:4px 5px;font-size:clamp(9px,1vw,12px);line-height:1.2;white-space:normal;background:#cfe5f5!important;color:#315477!important;border:0!important;box-shadow:none!important;border-radius:99px!important;font-weight:700}
-html body #book>.choices:not(#levels)>button.active{background:#9dc5eb!important}
-html body #book #bookContent{flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;width:100%!important;overflow:auto!important;overflow-x:hidden!important;box-sizing:border-box;overscroll-behavior:contain;padding:0 5px 5px 0!important}
-html body #book #levels{position:absolute!important;left:89%!important;right:auto!important;top:16%!important;width:9.5%!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding:0!important;margin:0!important;z-index:2!important;background:none!important;}
-html body #book #levels button{flex:none!important;width:100%!important;aspect-ratio:88/165!important;height:auto!important;min-height:0!important;max-height:none!important;display:grid!important;place-items:center!important;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap!important;letter-spacing:0!important;font-size:clamp(9px,1.1vw,13px)!important;line-height:1!important;padding:0!important;background:transparent url('assets/source/book-tab.webp') center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#315477!important;font-weight:800!important;transition:transform .15s;}
-html body #book #levels button.active{background-image:url('assets/source/book-tab-active.webp')!important;color:white!important}
-html body #book #levels button:hover{transform:translateX(3px)}
-html body #book footer{flex:none!important;display:grid!important;grid-template-columns:1fr 1fr 1fr!important;align-items:center;justify-items:center;gap:0;margin:0;padding:0;min-height:25px;background:none;border:0;font-size:12px}
-html body #book footer button{width:26px;height:26px;display:grid;place-items:center;padding:0;background:transparent;border:0;box-shadow:none;color:#315477;font-size:20px;line-height:1}
-html body #book .v6-book-close{position:absolute!important;inset:auto 17% 4% auto!important;width:26px!important;height:26px!important;display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;font: bold 20px Arial!important;background:#dcebf7!important;color:#315477!important;border:0!important;border-radius:50%!important;z-index:5!important;box-shadow:none!important}
+html body #book.book>h2,html body #book.book>#bookSearch,
+html body #book.book>.choices:not(#levels),html body #book.book>#bookContent,
+html body #book.book>footer{position:relative!important;z-index:2!important}
+html body #book.book h2{flex:none;margin:0!important;text-align:center;font-size:clamp(15px,1.6vw,21px)!important;color:#315477}
+html body #book.book #bookSearch{flex:none!important;width:100%!important;box-sizing:border-box;min-height:28px;height:32px;margin:0;padding:5px 10px!important;border:1.5px solid #8bb4d3!important;border-radius:99px;background:#fff;outline:0;box-shadow:none;font-size:12px!important}
+html body #book.book #bookSearch:focus-visible{border-color:#315477!important}
+html body #book.book>.choices:not(#levels){flex:none;display:flex!important;flex-wrap:wrap;gap:4px;margin:0;padding:0;background:none}
+html body #book.book>.choices:not(#levels)>button{flex:1 1 22%!important;min-width:0!important;min-height:27px!important;padding:4px 5px!important;font-size:clamp(9px,1vw,12px)!important;line-height:1.2;white-space:normal;background:#cfe5f5!important;color:#315477!important;border:0!important;box-shadow:none!important;border-radius:99px!important;font-weight:700}
+html body #book.book>.choices:not(#levels)>button.active{background:#9dc5eb!important}
+html body #book.book #bookContent{flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;width:100%!important;overflow:auto!important;overflow-x:hidden!important;box-sizing:border-box;overscroll-behavior:contain;padding:0 5px 5px 0!important}
+html body #book.book #bookContent .entry{padding:7px 0!important}
+html body #book.book #bookContent .entry h3{font-size:clamp(12px,1.2vw,15px)!important;margin:5px 0!important}
+html body #book.book #bookContent .entry p{font-size:clamp(11px,1vw,12px)!important;line-height:1.55!important}
+html body #book.book #levels{position:absolute!important;left:93%!important;right:auto!important;top:14%!important;width:10%!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:0!important;z-index:3!important;background:none!important}
+html body #book.book #levels button{flex:none!important;width:100%!important;aspect-ratio:88/165!important;height:auto!important;min-height:0!important;max-height:none!important;display:grid!important;place-items:center!important;writing-mode:vertical-rl!important;text-orientation:upright!important;white-space:nowrap!important;letter-spacing:0!important;font-size:clamp(9px,1.1vw,13px)!important;line-height:1!important;padding:0!important;background:transparent url('assets/source/book-tab.webp') center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#315477!important;font-weight:800!important;transition:transform .15s}
+html body #book.book #levels button.active{background-image:url('assets/source/book-tab-active.webp')!important;color:white!important}
+html body #book.book #levels button:hover{transform:translateX(3px)!important}
+html body #book.book footer{flex:none!important;display:grid!important;grid-template-columns:1fr 1fr 1fr!important;align-items:center;justify-items:center;gap:0;margin:0;padding:0;min-height:25px;background:none;border:0;font-size:12px}
+html body #book.book footer button{width:26px!important;height:26px!important;display:grid;place-items:center;padding:0!important;background:transparent;border:0;box-shadow:none;color:#315477;font-size:20px;line-height:1}
+html body #book.book .v6-book-close{position:absolute!important;inset:auto 18% 5% auto!important;width:26px!important;height:26px!important;display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;font:bold 20px Arial!important;background:#dcebf7!important;color:#315477!important;border:0!important;border-radius:50%!important;z-index:5!important;box-shadow:none!important}
+html body #book.book [hidden]{display:none!important}
+@media(max-width:520px){
+ html body #book.book{gap:3px!important;padding-top:calc(var(--book-w)*.06)!important}
+ html body #book.book h2{font-size:15px!important}
+ html body #book.book #bookSearch{height:24px!important;min-height:24px;font-size:10px!important}
+ html body #book.book>.choices:not(#levels)>button{min-height:20px!important;font-size:9px!important;padding:2px!important}
+ html body #book.book footer{min-height:19px}
+ html body #book.book footer button{width:20px!important;height:20px!important}
+ html body #book.book .v6-book-close{width:22px!important;height:22px!important;font-size:16px!important}
+ html body #book.book #levels{gap:2px!important}
+ html body #book.book #levels button{font-size:8px!important}
+}
 /* Standings: only podiums, never pennant alignment. */
 html body #stairs .y-podium-row{align-items:end!important;align-content:end!important;justify-content:center!important}
 html body #stairs .post-podium{align-items:flex-end!important}
@@ -42,4 +102,4 @@ html body #play.y-ump #answers.ump-hand .answer-card:hover:not(:disabled){transf
 html body #play.y-ump .r2-cheer,html body .r2-cheer{background:transparent url('assets/source/shout-final.png') center/contain no-repeat!important;width:52px!important;height:52px!important;aspect-ratio:1!important;border:0!important;padding:0!important;border-radius:50%!important;box-shadow:none!important;font-size:0!important;left:8px!important;bottom:8px!important;z-index:8!important;}
 html body #play.y-ump .r2-cheer::after,html body .r2-cheer::after{content:none!important}
 html body #play.y-ump .r2-cheer:hover{transform:scale(1.07)!important}
-@media(max-width:520px){html body #book.book{gap:3px!important;padding-top:calc(var(--book-w)*.047)!important}html body #book h2{font-size:15px!important}html body #book #bookSearch{height:24px!important;min-height:24px;font-size:10px}html body #book>.choices:not(#levels)>button{min-height:20px;font-size:9px;padding:2px}html body #book footer{min-height:19px}html body #book footer button{width:20px;height:20px}html body #book .v6-book-close{width:22px!important;height:22px!important;font-size:16px!important}html body #book #levels{gap:2px!important}html body #book #levels button{font-size:8px!important}html body #play.y-ump #answers.ump-hand{height:clamp(105px,39vw,200px)!important}}
+@media(max-width:520px){html body #play.y-ump #answers.ump-hand{height:clamp(105px,39vw,200px)!important}}
