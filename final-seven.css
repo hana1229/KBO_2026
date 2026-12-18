@@ -1,3 +1,4 @@
+@layer rulebook-final {
 /* BOOK V3 — one independent artwork layer, original colors, native aspect ratios. */
 html body #book.book {
   --book-w:min(690px,calc((100vw - 16px)/1.12),calc((100dvh - 24px)/1.01));
@@ -31,23 +32,38 @@ html body #book.book::before,html body #book.book::after{
  background:none!important;
 }
 html body #book.book .r2-book-pages{display:none!important}
-/* CSS paints backgrounds in list order: front, middle, back.
-   The front begins precisely at the content container's top-left.
-   The back pages are shifted above/right, never in front of text. */
+/* Separate rear artwork from the front: only the tops of the back pages
+   are visible. Their lower edges cannot extend beyond the paper or tabs. */
 html body #book.book>#bookArtwork{
  position:absolute!important;left:0!important;right:auto!important;
- top:calc(var(--book-w)*-.09)!important;bottom:auto!important;
+ top:calc(var(--book-w)*-.07)!important;bottom:auto!important;
  width:calc(var(--book-w)*1.06)!important;
- height:calc(var(--book-h) + var(--book-w)*.09)!important;
+ height:calc(var(--book-h) + var(--book-w)*.07)!important;
  z-index:0!important;pointer-events:none!important;display:block!important;
  box-sizing:border-box!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:none!important;opacity:1!important;filter:none!important;
+ transform:none!important;isolation:isolate!important;
+}
+/* Rear layers: cut off below the short top strip. */
+html body #book.book>#bookArtwork::before{
+ content:""!important;position:absolute!important;display:block!important;
+ top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+ width:100%!important;height:calc(var(--book-w)*.12)!important;
  background-color:transparent!important;
- background-image:var(--book-front),var(--book-middle),var(--book-back)!important;
- background-repeat:no-repeat!important;
- background-size:var(--book-w) auto,var(--book-w) auto,var(--book-w) auto!important;
- background-position:0 calc(var(--book-w)*.09),calc(var(--book-w)*.025) calc(var(--book-w)*.045),calc(var(--book-w)*.05) 0!important;
- opacity:1!important;filter:none!important;transform:none!important;
+ background-image:var(--book-middle),var(--book-back)!important;
+ background-size:var(--book-w) auto,var(--book-w) auto!important;
+ background-position:calc(var(--book-w)*.025) calc(var(--book-w)*.035),calc(var(--book-w)*.05) 0!important;
+ background-repeat:no-repeat!important;z-index:0!important;
+ pointer-events:none!important;opacity:1!important;filter:none!important;
+}
+/* Front sheet: full original artwork, same width and height as the text area. */
+html body #book.book>#bookArtwork::after{
+ content:""!important;position:absolute!important;display:block!important;
+ top:calc(var(--book-w)*.07)!important;left:0!important;right:auto!important;bottom:auto!important;
+ width:var(--book-w)!important;height:var(--book-h)!important;
+ background:var(--book-front) top left/contain no-repeat!important;
+ z-index:1!important;pointer-events:none!important;opacity:1!important;filter:none!important;
 }
 html body #book.book>h2,html body #book.book>#bookSearch,
 html body #book.book>.choices:not(#levels),html body #book.book>#bookContent,
@@ -64,7 +80,7 @@ html body #book.book #bookContent{flex:1 1 0!important;height:0!important;min-he
 html body #book.book #bookContent .entry{padding:7px 0!important}
 html body #book.book #bookContent .entry h3{font-size:clamp(12px,1.2vw,15px)!important;margin:5px 0!important}
 html body #book.book #bookContent .entry p{font-size:clamp(11px,1vw,12px)!important;line-height:1.55!important}
-html body #book.book #levels{position:absolute!important;left:91%!important;right:auto!important;top:14%!important;width:10%!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:0!important;z-index:3!important;background:none!important}
+html body #book.book #levels{position:absolute!important;left:86%!important;right:auto!important;top:14%!important;width:10%!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:0!important;z-index:3!important;background:none!important}
 html body #book.book #levels button{flex:none!important;width:100%!important;aspect-ratio:88/165!important;height:auto!important;min-height:0!important;max-height:none!important;display:grid!important;place-items:center!important;writing-mode:vertical-rl!important;text-orientation:upright!important;white-space:nowrap!important;letter-spacing:0!important;font-size:clamp(9px,1.1vw,13px)!important;line-height:1!important;padding:0!important;background:transparent url('assets/source/book-tab.webp') center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#315477!important;font-weight:800!important;transition:transform .15s}
 html body #book.book #levels button.active{background-image:url('assets/source/book-tab-active.webp')!important;color:white!important}
 html body #book.book #levels button:hover{transform:translateX(3px)!important}
@@ -83,6 +99,7 @@ html body #book.book [hidden]{display:none!important}
  html body #book.book[data-level="2"]>.choices:not(#levels){grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body #book.book #levels{gap:2px!important}
  html body #book.book #levels button{font-size:8px!important}
+}
 }
 /* Standings: only podiums, never pennant alignment. */
 html body #stairs .y-podium-row{align-items:end!important;align-content:end!important;justify-content:center!important}
